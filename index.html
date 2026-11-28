@@ -273,7 +273,7 @@
         <h1>SISTEMA DE IMAGENOLOGÍA <span class="badge-essalud">EsSalud</span></h1>
         <p>Monitor Gerencial de Solicitudes, Citas, IPRESS, Toma y Resultados</p>
         <div class="last-update-pill">
-          🕒 Última actualización: <span id="lastUpdateText">28/11/2026 a las 10:02:06 a. m.</span>
+          🕒 Última actualización: <span id="lastUpdateText">28/11/2026 a las 11:18:15 a. m.</span>
         </div>
       </div>
     </div>
@@ -288,14 +288,15 @@
   </header>
 
   <nav class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('consolidada')">📊 Vista Consolidada</button>
+    <button class="tab-btn" onclick="switchTab('consolidada')">📊 Vista Consolidada</button>
     <button class="tab-btn" onclick="switchTab('origen')">🏥 Distribución por Área Asistencial</button>
     <button class="tab-btn" onclick="switchTab('td1')">📋 1. Solicitudes Generadas (TD1)</button>
     <button class="tab-btn" onclick="switchTab('td2')">📅 2. Solicitudes con Cita (TD2)</button>
     <button class="tab-btn" onclick="switchTab('ipress')">🏥 Solicitudes Citadas por IPRESS</button>
-    <button class="tab-btn" onclick="switchTab('toma')">📸 3. Toma de Rayos X (Tecnólogos)</button>
+    <button class="tab-btn active" onclick="switchTab('toma')">📸 3. Toma de Rayos X (Tecnólogos)</button>
     <button class="tab-btn" onclick="switchTab('td3')">⏳ 4. Solicitudes sin Cita (TD3)</button>
     <button class="tab-btn" onclick="switchTab('td4')">🩺 5. Imágenes con Resultados (TD4)</button>
+    <button class="tab-btn" onclick="switchTab('profesionales')">👨‍⚕️ 6. Resultados por Profesional</button>
   </nav>
 
   <div class="container">
@@ -320,7 +321,7 @@
           <option value="MAMO">Mamografía</option>
         </select>
 
-        <select id="ipressFilter" onchange="applyFilters()" style="display:none;"><option value="ALL">Todas las IPRESS</option><option value="H.I ALBRECHT">H.I ALBRECHT</option><option value="CAP III MET.TRUJILLO">CAP III MET.TRUJILLO</option><option value="C.M. HUANCHACO">C.M. HUANCHACO</option><option value="207">207</option><option value="POL. V.LARCO HERRERA">POL. V.LARCO HERRERA</option><option value="HOSP. V.DE LA PUERTA">HOSP. V.DE LA PUERTA</option></select>
+        <select id="ipressFilter" onchange="applyFilters()" style="display:none;"><option value="ALL">Todas las IPRESS</option><option value="H.I ALBRECHT">H.I ALBRECHT</option><option value="CAP III MET.TRUJILLO">CAP III MET.TRUJILLO</option><option value="C.M. HUANCHACO">C.M. HUANCHACO</option><option value="207">207</option><option value="HOSP. V.DE LA PUERTA">HOSP. V.DE LA PUERTA</option><option value="POL. V.LARCO HERRERA">POL. V.LARCO HERRERA</option><option value="(EN BLANCO)">(EN BLANCO)</option></select>
       </div>
       <div class="filter-group">
         <button class="btn btn-print" onclick="window.print()">🖨️ Imprimir Reporte</button>
@@ -330,10 +331,10 @@
     <div class="kpi-grid">
       <div class="kpi-card blue">
         <div class="kpi-header">
-          <span class="kpi-title" id="kpi1Title">TD1. Generadas (Demanda)</span>
+          <span class="kpi-title" id="kpi1Title">TOMAS PROGRAMADAS</span>
           <div class="kpi-icon">📋</div>
         </div>
-        <div class="kpi-val" id="kpi1">3090</div>
+        <div class="kpi-val" id="kpi1">15.947</div>
         <div class="kpi-foot">
           <span>TOTAL DE SOLICITUDES</span>
           <span class="badge-pill blue">100%</span>
@@ -342,37 +343,37 @@
 
       <div class="kpi-card green">
         <div class="kpi-header">
-          <span class="kpi-title" id="kpi2Title">TD2. Con Cita Asignada</span>
+          <span class="kpi-title" id="kpi2Title">TOMAS ATENDIDAS</span>
           <div class="kpi-icon">📅</div>
         </div>
-        <div class="kpi-val" id="kpi2">1603</div>
+        <div class="kpi-val" id="kpi2">15.030</div>
         <div class="kpi-foot">
           <span>ÓRDENES PROGRAMADAS</span>
-          <span class="badge-pill green" id="kpi2Pct">51.9%</span>
+          <span class="badge-pill green" id="kpi2Pct">94.2%</span>
         </div>
       </div>
 
       <div class="kpi-card red">
         <div class="kpi-header">
-          <span class="kpi-title" id="kpi3Title">TD3. Sin Cita (Embalse)</span>
+          <span class="kpi-title" id="kpi3Title">DESERTADOS (NO-SHOW)</span>
           <div class="kpi-icon">⏳</div>
         </div>
-        <div class="kpi-val" id="kpi3">1485</div>
+        <div class="kpi-val" id="kpi3">904</div>
         <div class="kpi-foot">
           <span>DEMANDA PENDIENTE</span>
-          <span class="badge-pill red" id="kpi3Pct">48.1%</span>
+          <span class="badge-pill red" id="kpi3Pct">5.7%</span>
         </div>
       </div>
 
       <div class="kpi-card purple">
         <div class="kpi-header">
-          <span class="kpi-title" id="kpi4Title">TD4. Resultados Listos</span>
+          <span class="kpi-title" id="kpi4Title">PENDIENTES</span>
           <div class="kpi-icon">🩺</div>
         </div>
-        <div class="kpi-val" id="kpi4">1072</div>
+        <div class="kpi-val" id="kpi4">13</div>
         <div class="kpi-foot">
           <span>INFORMES EMITIDOS</span>
-          <span class="badge-pill purple" id="kpi4Pct">34.7% Total</span>
+          <span class="badge-pill purple" id="kpi4Pct">0.1% Total</span>
         </div>
       </div>
     </div>
@@ -381,48 +382,76 @@
       <div class="panel">
         <div class="panel-head">
           <div>
-            <div class="panel-title" id="chartLeftTitle">Evolución Cronológica de las 4 Tablas Dinámicas</div>
-            <div class="panel-sub" id="chartLeftSub">Demanda Total vs Citas Otorgadas vs Sin Cita vs Informes Emitidos</div>
+            <div class="panel-title" id="chartLeftTitle">Producción de Tomas de Rayos X (Todas las Áreas)</div>
+            <div class="panel-sub" id="chartLeftSub">Placas tomadas por el personal asistencial de Rayos X</div>
           </div>
-          <span class="badge-pill blue" id="chartBadge">Noviembre</span>
+          <span class="badge-pill blue" id="chartBadge">Ene - Nov</span>
         </div>
-        <div id="chartLegendContainer">
-          <div class="chart-legend-bar">
-            <div class="chart-legend-item"><span class="chart-legend-dot" style="background:#005696;"></span><span>TD1. Generadas</span></div>
-            <div class="chart-legend-item"><span class="chart-legend-dot" style="background:#0d8a4a;"></span><span>TD2. Con Cita</span></div>
-            <div class="chart-legend-item"><span class="chart-legend-dot" style="background:#cf222e;"></span><span>TD3. Sin Cita (Embalse)</span></div>
-            <div class="chart-legend-item"><span class="chart-legend-dot" style="background:#6f42c1;"></span><span>TD4. Resultados</span></div>
-          </div>
-        </div>
-        <div class="svg-chart-container" id="chartLeftBox"><svg viewBox="0 0 720 200"><line x1="45" y1="170" x2="710" y2="170" stroke="#e2edf4" stroke-width="1"></line><text x="39" y="174" font-size="10" font-weight="600" fill="#627d98" text-anchor="end">0</text><line x1="45" y1="132.5" x2="710" y2="132.5" stroke="#e2edf4" stroke-width="1"></line><text x="39" y="136.5" font-size="10" font-weight="600" fill="#627d98" text-anchor="end">900</text><line x1="45" y1="95" x2="710" y2="95" stroke="#e2edf4" stroke-width="1"></line><text x="39" y="99" font-size="10" font-weight="600" fill="#627d98" text-anchor="end">1.8k</text><line x1="45" y1="57.5" x2="710" y2="57.5" stroke="#e2edf4" stroke-width="1"></line><text x="39" y="61.5" font-size="10" font-weight="600" fill="#627d98" text-anchor="end">2.7k</text><line x1="45" y1="20" x2="710" y2="20" stroke="#e2edf4" stroke-width="1"></line><text x="39" y="24" font-size="10" font-weight="600" fill="#627d98" text-anchor="end">3.6k</text><rect x="137.4" y="41.25" width="118.8" height="128.75" fill="#005696" rx="3"><title>Nov - TD1. Total Generadas: 3090</title></rect><rect x="258.2" y="103.20833333333333" width="118.8" height="66.79166666666667" fill="#0d8a4a" rx="3"><title>Nov - TD2. Con Cita Asignada: 1603</title></rect><rect x="379" y="108.125" width="118.8" height="61.875" fill="#cf222e" rx="3"><title>Nov - TD3. Sin Cita (Embalse): 1485</title></rect><rect x="499.79999999999995" y="125.33333333333334" width="118.8" height="44.666666666666664" fill="#6f42c1" rx="3"><title>Nov - TD4. Con Resultados: 1072</title></rect><text x="375" y="190" font-size="11.5" font-weight="700" fill="#002b49" text-anchor="middle">Nov</text></svg></div>
+        <div id="chartLegendContainer"></div>
+        <div class="svg-chart-container" id="chartLeftBox"><svg viewBox="0 0 680 250">
+          <text x="10" y="24" font-size="11" font-weight="700" fill="#002b49">1. RAMIREZ MONCADA KAREN PAOLA</text>
+          <rect x="230" y="10" width="360" height="18" fill="url(#grad_0)" rx="4"></rect>
+          <text x="598" y="24" font-size="11.5" font-weight="800" fill="#005696">5640</text>
+          <defs>
+            <linearGradient id="grad_0" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#005696"></stop>
+              <stop offset="100%" stop-color="#00a0df"></stop>
+            </linearGradient>
+          </defs>
+        
+          <text x="10" y="58" font-size="11" font-weight="700" fill="#002b49">2. PERALTA GARAMENDI GANDHI ISABEL</text>
+          <rect x="230" y="44" width="321.7659574468085" height="18" fill="url(#grad_1)" rx="4"></rect>
+          <text x="559.7659574468084" y="58" font-size="11.5" font-weight="800" fill="#005696">5041</text>
+          <defs>
+            <linearGradient id="grad_1" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#005696"></stop>
+              <stop offset="100%" stop-color="#00a0df"></stop>
+            </linearGradient>
+          </defs>
+        
+          <text x="10" y="92" font-size="11" font-weight="700" fill="#002b49">3. CALLIRGOS PAREDES LUIS ENRIQUE</text>
+          <rect x="230" y="78" width="319.40425531914894" height="18" fill="url(#grad_2)" rx="4"></rect>
+          <text x="557.4042553191489" y="92" font-size="11.5" font-weight="800" fill="#005696">5004</text>
+          <defs>
+            <linearGradient id="grad_2" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#005696"></stop>
+              <stop offset="100%" stop-color="#00a0df"></stop>
+            </linearGradient>
+          </defs>
+        
+          <text x="10" y="126" font-size="11" font-weight="700" fill="#002b49">4. VIZCONDE SICHA BRAYAN VICTOR</text>
+          <rect x="230" y="112" width="9.76595744680851" height="18" fill="url(#grad_3)" rx="4"></rect>
+          <text x="247.7659574468085" y="126" font-size="11.5" font-weight="800" fill="#005696">153</text>
+          <defs>
+            <linearGradient id="grad_3" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#005696"></stop>
+              <stop offset="100%" stop-color="#00a0df"></stop>
+            </linearGradient>
+          </defs>
+        
+          <text x="10" y="160" font-size="11" font-weight="700" fill="#002b49">5. AGUILAR MAURICIO AGAPITO</text>
+          <rect x="230" y="146" width="6.957446808510638" height="18" fill="url(#grad_4)" rx="4"></rect>
+          <text x="244.95744680851064" y="160" font-size="11.5" font-weight="800" fill="#005696">109</text>
+          <defs>
+            <linearGradient id="grad_4" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#005696"></stop>
+              <stop offset="100%" stop-color="#00a0df"></stop>
+            </linearGradient>
+          </defs>
+        </svg></div>
       </div>
 
       <div class="panel">
         <div class="panel-head">
           <div>
-            <div class="panel-title" id="chartRightTitle">Participación por Modalidad Diagnóstica</div>
-            <div class="panel-sub" id="chartRightSub">Volumen acumulado en el periodo según filtros activos</div>
+            <div class="panel-title" id="chartRightTitle">Efectividad vs Deserción (No-Show)</div>
+            <div class="panel-sub" id="chartRightSub">Porcentaje de pacientes atendidos vs desertados</div>
           </div>
         </div>
         <div class="svg-chart-container" id="chartRightBox">
-        <div class="donut-layout">
-          <div class="donut-svg-box">
-            <svg viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="35" fill="none" stroke="#eaf1f6" stroke-width="16"></circle>
-              <circle cx="50" cy="50" r="35" fill="none" stroke="#005696" stroke-width="16" stroke-dasharray="87.8222567692836 219.9114857512855" stroke-dashoffset="0" transform="rotate(-90 50 50)"></circle>
-              <circle cx="50" cy="50" r="35" fill="none" stroke="#00a0df" stroke-width="16" stroke-dasharray="117.42846326524955 219.9114857512855" stroke-dashoffset="-87.8222567692836" transform="rotate(-90 50 50)"></circle>
-              <circle cx="50" cy="50" r="35" fill="none" stroke="#e67e22" stroke-width="16" stroke-dasharray="14.660765716752367 219.9114857512855" stroke-dashoffset="-205.25072003453315" transform="rotate(-90 50 50)"></circle>
-            </svg>
-            <div class="donut-center-text">
-              <div class="donut-center-num">3.1k</div>
-              <div class="donut-center-lbl">Total</div>
-            </div>
-          </div>
-          <div class="legend-list">
-            <div class="legend-item"><span class="legend-color" style="background: #005696;"></span><div><strong>Radiología</strong>: 1234 (39.9%)</div></div>
-            <div class="legend-item"><span class="legend-color" style="background: #00a0df;"></span><div><strong>Ultrasonido</strong>: 1650 (53.4%)</div></div>
-            <div class="legend-item"><span class="legend-color" style="background: #e67e22;"></span><div><strong>Mamografía</strong>: 206 (6.7%)</div></div>
-          </div>
+        <div class="legend-list" style="margin-top:24px; font-size:13.5px;">
+          <div class="legend-item"><span class="legend-color" style="background:#0d8a4a; width:18px; height:18px;"></span><div><strong>Atendidos (Placas Tomadas)</strong>: 15.030 (94.3%)</div></div>
+          <div class="legend-item"><span class="legend-color" style="background:#cf222e; width:18px; height:18px;"></span><div><strong>Desertados (No-Show en Sala)</strong>: 904 (5.7%)</div></div>
         </div>
       </div>
       </div>
@@ -430,71 +459,10 @@
 
     <div class="table-card">
       <div class="table-top">
-        <h3 id="tableCardTitle">📑 MATRIZ CONSOLIDADA DE LAS 4 TABLAS DINÁMICAS</h3>
-        <span id="tableMetaInfo">Filtros: Todas las Áreas | Periodo: Noviembre</span>
+        <h3 id="tableCardTitle">📸 TOMA DE RAYOS X: PRODUCCIÓN DE TECNÓLOGOS MÉDICOS</h3>
+        <span id="tableMetaInfo">Filtro: Todas las Áreas</span>
       </div>
-      <div class="table-wrap" id="tableContainer">
-        <table>
-          <thead>
-            <tr>
-              <th>Área / Modalidad Diagnóstica</th>
-              <th class="num">TD1. Total Generadas</th>
-              <th class="num">TD2. Con Cita</th>
-              <th class="num">% Asignación</th>
-              <th class="num">TD3. Sin Cita (Embalse)</th>
-              <th class="num">% Embalse</th>
-              <th class="num">TD4. Con Resultados</th>
-              <th class="num">% Cobertura</th>
-            </tr>
-          </thead>
-          <tbody>
-            
-          <tr>
-            <td><strong>🔵 RADIOLOGIA DIAGNOSTICA</strong></td>
-            <td class="num">1234</td>
-            <td class="num" style="color:var(--success); font-weight:700;">1031</td>
-            <td class="num">83.5%</td>
-            <td class="num" style="color:var(--danger); font-weight:700;">202</td>
-            <td class="num">16.4%</td>
-            <td class="num" style="color:var(--purple); font-weight:700;">92</td>
-            <td class="num">7.5%</td>
-          </tr>
-        
-          <tr>
-            <td><strong>🟢 ULTRASONIDO DIAGNOSTICO</strong></td>
-            <td class="num">1650</td>
-            <td class="num" style="color:var(--success); font-weight:700;">572</td>
-            <td class="num">34.7%</td>
-            <td class="num" style="color:var(--danger); font-weight:700;">1077</td>
-            <td class="num">65.3%</td>
-            <td class="num" style="color:var(--purple); font-weight:700;">980</td>
-            <td class="num">59.4%</td>
-          </tr>
-        
-          <tr>
-            <td><strong>🟡 MAMOGRAFIA</strong></td>
-            <td class="num">206</td>
-            <td class="num" style="color:var(--success); font-weight:700;">0</td>
-            <td class="num">0.0%</td>
-            <td class="num" style="color:var(--danger); font-weight:700;">206</td>
-            <td class="num">100.0%</td>
-            <td class="num" style="color:var(--purple); font-weight:700;">0</td>
-            <td class="num">0.0%</td>
-          </tr>
-        
-            <tr class="grand-total">
-              <td>Total General Seleccionado</td>
-              <td class="num">3090</td>
-              <td class="num">1603</td>
-              <td class="num">51.9%</td>
-              <td class="num">1485</td>
-              <td class="num">48.1%</td>
-              <td class="num">1072</td>
-              <td class="num">34.7%</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <div class="table-wrap" id="tableContainer"><table><thead><tr><th>Tecnólogo Médico / Área / Estado</th><th class="num">Ene</th><th class="num">Feb</th><th class="num">Mar</th><th class="num">Abr</th><th class="num">May</th><th class="num">Jun</th><th class="num">Jul</th><th class="num">Ago</th><th class="num">Set</th><th class="num">Oct</th><th class="num">Nov</th><th class="num">Total general</th></tr></thead><tbody><tr class="bold-row"><td><strong>📸 RAMIREZ MONCADA KAREN PAOLA</strong></td><td class="num">355</td><td class="num">601</td><td class="num">887</td><td class="num">653</td><td class="num">472</td><td class="num">743</td><td class="num">406</td><td class="num">318</td><td class="num">382</td><td class="num">453</td><td class="num">370</td><td class="num" style="font-weight:700;">5640</td></tr><tr class="sub-item"><td>↳ TODAS LAS ÁREAS</td><td colspan="11" class="num">Atendidos: 5261 | Desertados: 377 | Pendientes: 2</td><td class="num" style="font-weight:700;">5640</td></tr><tr class="bold-row"><td><strong>📸 PERALTA GARAMENDI GANDHI ISABEL</strong></td><td class="num">636</td><td class="num">575</td><td class="num">170</td><td class="num">620</td><td class="num">340</td><td class="num">713</td><td class="num">766</td><td class="num">478</td><td class="num">386</td><td class="num">271</td><td class="num">86</td><td class="num" style="font-weight:700;">5041</td></tr><tr class="sub-item"><td>↳ TODAS LAS ÁREAS</td><td colspan="11" class="num">Atendidos: 4629 | Desertados: 412</td><td class="num" style="font-weight:700;">5041</td></tr><tr class="bold-row"><td><strong>📸 CALLIRGOS PAREDES LUIS ENRIQUE</strong></td><td class="num">484</td><td class="num">517</td><td class="num">812</td><td class="num">469</td><td class="num">567</td><td class="num">322</td><td class="num">255</td><td class="num">370</td><td class="num">431</td><td class="num">446</td><td class="num">331</td><td class="num" style="font-weight:700;">5004</td></tr><tr class="sub-item"><td>↳ TODAS LAS ÁREAS</td><td colspan="11" class="num">Atendidos: 4880 | Desertados: 115 | Pendientes: 9</td><td class="num" style="font-weight:700;">5004</td></tr><tr class="bold-row"><td><strong>📸 VIZCONDE SICHA BRAYAN VICTOR</strong></td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">153</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num" style="font-weight:700;">153</td></tr><tr class="sub-item"><td>↳ TODAS LAS ÁREAS</td><td colspan="11" class="num">Atendidos: 151 | Desertados: 0 | Pendientes: 2</td><td class="num" style="font-weight:700;">153</td></tr><tr class="bold-row"><td><strong>📸 AGUILAR MAURICIO AGAPITO</strong></td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">109</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num" style="font-weight:700;">109</td></tr><tr class="sub-item"><td>↳ TODAS LAS ÁREAS</td><td colspan="11" class="num">Atendidos: 109 | Desertados: 0</td><td class="num" style="font-weight:700;">109</td></tr><tr class="grand-total"><td>Total General Tomas</td><td class="num">1475</td><td class="num">1693</td><td class="num">1869</td><td class="num">1742</td><td class="num">1641</td><td class="num">1778</td><td class="num">1427</td><td class="num">1166</td><td class="num">1199</td><td class="num">1170</td><td class="num">787</td><td class="num">15.947</td></tr></tbody></table></div>
     </div>
 
   </div>
@@ -503,22 +471,24 @@
   
 
   <script>
-    let LAST_UPDATED_STR = "28/11/2026 a las 10:02:06 a. m.";
+    let LAST_UPDATED_STR = "28/11/2026 a las 11:18:15 a. m.";
     let MONTHS = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Set","Oct","Nov"];
     const FULL_MONTH_NAMES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Setiembre", "Octubre", "Noviembre", "Diciembre"];
     const KNOWN_AREAS = ["CONSULTA EXTERNA", "URGENCIAS / EMERGENCIA", "HOSPITALIZACION", "CENTRO QUIRURGICO"];
     const KNOWN_MODS = ["RADIOLOGIA DIAGNOSTICA", "ULTRASONIDO DIAGNOSTICO", "MAMOGRAFIA"];
     const KNOWN_STATES = ["ATENDIDO", "DESERTADO", "PENDIENTE"];
 
-    let PIVOT_DB = {"td1":{"total":{"CONSULTA EXTERNA":[2503,3054,3318,3356,3944,4206,3202,2956,3569,2906,2654],"URGENCIAS / EMERGENCIA":[443,452,501,417,386,388,383,459,523,498,398],"HOSPITALIZACION":[14,11,10,21,16,15,14,18,19,35,38],"CENTRO QUIRURGICO":[1,0,0,2,0,0,0,0,0,1,0],"ALL":[2961,3517,3829,3796,4346,4609,3599,3433,4111,3440,3090]},"rows":{"ALL":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":19075,"vals":[1092,1437,1380,1518,2000,2245,1680,1863,2384,1826,1650]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":18911,"vals":[1634,1896,2209,1965,2024,2062,1683,1351,1430,1423,1234]},{"name":"MAMOGRAFIA","area":"MAMO","total":2745,"vals":[235,184,240,313,322,302,236,219,297,191,206]}],"CONSULTA EXTERNA":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":18309,"vals":[1060,1385,1318,1445,1935,2171,1603,1799,2287,1729,1577]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":14619,"vals":[1209,1485,1760,1598,1687,1733,1364,938,985,986,874]},{"name":"MAMOGRAFIA","area":"MAMO","total":2740,"vals":[234,184,240,313,322,302,235,219,297,191,203]}],"URGENCIAS / EMERGENCIA":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":4198,"vals":[414,407,445,354,332,324,314,403,436,422,347]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":645,"vals":[28,45,56,63,54,64,68,56,87,76,48]},{"name":"MAMOGRAFIA","area":"MAMO","total":5,"vals":[1,0,0,0,0,0,1,0,0,0,3]}],"HOSPITALIZACION":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":120,"vals":[3,7,6,10,11,10,9,8,10,21,25]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":91,"vals":[11,4,4,11,5,5,5,10,9,14,13]}],"CENTRO QUIRURGICO":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":3,"vals":[0,0,0,2,0,0,0,0,0,1,0]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":1,"vals":[1,0,0,0,0,0,0,0,0,0,0]}]}},"td2":{"total":{"CONSULTA EXTERNA":[1383,1806,1877,1734,2438,2648,1897,1674,1938,1349,1238],"URGENCIAS / EMERGENCIA":[389,378,416,347,299,319,311,389,429,419,331],"HOSPITALIZACION":[10,7,8,18,15,14,10,18,14,30,34],"CENTRO QUIRURGICO":[1,0,0,1,0,0,0,0,0,1,0],"ALL":[1783,2191,2301,2100,2752,2981,2218,2081,2381,1799,1603]},"rows":{"ALL":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":16704,"vals":[1531,1742,1994,1788,1772,1799,1458,1180,1208,1201,1031]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":7485,"vals":[252,448,307,312,980,1182,760,901,1173,598,572]},{"name":"MAMOGRAFIA","area":"MAMO","total":1,"vals":[0,1,0,0,0,0,0,0,0,0,0]}],"CONSULTA EXTERNA":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":12904,"vals":[1137,1376,1601,1463,1491,1509,1182,802,823,808,712]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":7077,"vals":[246,429,276,271,947,1139,715,872,1115,541,526]},{"name":"MAMOGRAFIA","area":"MAMO","total":1,"vals":[0,1,0,0,0,0,0,0,0,0,0]}],"URGENCIAS / EMERGENCIA":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":3712,"vals":[384,362,389,314,276,285,272,368,377,379,306]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":315,"vals":[5,16,27,33,23,34,39,21,52,40,25]}],"HOSPITALIZACION":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":92,"vals":[0,3,4,8,10,9,6,8,6,17,21]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":86,"vals":[10,4,4,10,5,5,4,10,8,13,13]}],"CENTRO QUIRURGICO":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":2,"vals":[0,0,0,1,0,0,0,0,0,1,0]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":1,"vals":[1,0,0,0,0,0,0,0,0,0,0]}]}},"td3":{"total":{"CONSULTA EXTERNA":[1067,1161,1352,1611,1491,1553,1300,1275,1623,1551,1415],"URGENCIAS / EMERGENCIA":[32,31,45,67,85,68,70,70,92,79,66],"HOSPITALIZACION":[3,4,2,2,1,1,3,0,4,5,4],"CENTRO QUIRURGICO":[0,0,0,1,0,0,0,0,0,0,0],"ALL":[1102,1196,1399,1681,1577,1622,1373,1345,1719,1635,1485]},"rows":{"ALL":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":11476,"vals":[831,961,1047,1198,1010,1058,913,956,1203,1222,1077]},{"name":"MAMOGRAFIA","area":"MAMO","total":2744,"vals":[235,183,240,313,322,302,236,219,297,191,206]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":1914,"vals":[36,52,112,170,245,262,224,170,219,222,202]}],"CONSULTA EXTERNA":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":11131,"vals":[805,932,1021,1166,978,1028,883,921,1165,1182,1050]},{"name":"MAMOGRAFIA","area":"MAMO","total":2739,"vals":[234,183,240,313,322,302,235,219,297,191,203]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":1529,"vals":[28,46,91,132,191,223,182,135,161,178,162]}],"URGENCIAS / EMERGENCIA":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":382,"vals":[8,6,21,37,54,39,42,35,57,43,40]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":318,"vals":[23,25,24,30,31,29,27,35,35,36,23]},{"name":"MAMOGRAFIA","area":"MAMO","total":5,"vals":[1,0,0,0,0,0,1,0,0,0,3]}],"HOSPITALIZACION":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":27,"vals":[3,4,2,2,1,1,3,0,3,4,4]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":2,"vals":[0,0,0,0,0,0,0,0,1,1,0]}],"CENTRO QUIRURGICO":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":1,"vals":[0,0,0,1,0,0,0,0,0,0,0]}]}},"td4":{"total":{"CONSULTA EXTERNA":[651,2151,1360,1349,1250,1325,1179,1273,1116,1047,964],"URGENCIAS / EMERGENCIA":[183,252,88,216,54,77,72,45,107,85,77],"HOSPITALIZACION":[8,9,7,17,13,11,8,12,10,30,31],"CENTRO QUIRURGICO":[0,0,0,0,0,0,0,0,0,1,0],"ALL":[842,2412,1455,1582,1317,1413,1259,1330,1233,1163,1072]},"rows":{"ALL":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":7725,"vals":[6,613,736,339,751,889,585,717,1098,1011,980]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":7351,"vals":[836,1798,718,1243,566,524,674,613,135,152,92]},{"name":"MAMOGRAFIA","area":"MAMO","total":4,"vals":[0,2,2,0,0,0,0,0,0,0,0]}],"CONSULTA EXTERNA":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":7315,"vals":[1,591,700,296,719,848,542,689,1040,956,933]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":6348,"vals":[650,1559,659,1053,531,477,637,584,76,91,31]},{"name":"MAMOGRAFIA","area":"MAMO","total":2,"vals":[0,1,1,0,0,0,0,0,0,0,0]},{"name":"MAMOGRAFIA","area":"MAMO","total":2,"vals":[0,1,1,0,0,0,0,0,0,0,0]}],"URGENCIAS / EMERGENCIA":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":935,"vals":[178,233,56,181,32,43,34,25,55,47,51]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":321,"vals":[5,19,32,35,22,34,38,20,52,38,26]}],"HOSPITALIZACION":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":89,"vals":[0,3,4,8,10,7,5,8,6,17,21]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":67,"vals":[8,6,3,9,3,4,3,4,4,13,10]}],"CENTRO QUIRURGICO":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":1,"vals":[0,0,0,0,0,0,0,0,0,1,0]}]}}};
+    let PIVOT_DB = {"td1":{"total":{"CONSULTA EXTERNA":[2503,3054,3317,3356,3944,4206,3202,2957,3569,2906,2655],"URGENCIAS / EMERGENCIA":[443,450,501,416,386,388,383,459,523,498,398],"HOSPITALIZACION":[14,11,10,21,16,15,14,18,19,35,38],"CENTRO QUIRURGICO":[1,0,0,2,0,0,0,0,0,1,0],"ALL":[2961,3515,3828,3795,4346,4609,3599,3434,4111,3440,3091]},"rows":{"ALL":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":19073,"vals":[1092,1436,1379,1518,2000,2245,1680,1863,2384,1826,1650]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":18911,"vals":[1634,1895,2209,1964,2024,2062,1683,1352,1430,1423,1235]},{"name":"MAMOGRAFIA","area":"MAMO","total":2745,"vals":[235,184,240,313,322,302,236,219,297,191,206]}],"CONSULTA EXTERNA":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":18308,"vals":[1060,1385,1317,1445,1935,2171,1603,1799,2287,1729,1577]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":14621,"vals":[1209,1485,1760,1598,1687,1733,1364,939,985,986,875]},{"name":"MAMOGRAFIA","area":"MAMO","total":2740,"vals":[234,184,240,313,322,302,235,219,297,191,203]}],"URGENCIAS / EMERGENCIA":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":4196,"vals":[414,406,445,353,332,324,314,403,436,422,347]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":644,"vals":[28,44,56,63,54,64,68,56,87,76,48]},{"name":"MAMOGRAFIA","area":"MAMO","total":5,"vals":[1,0,0,0,0,0,1,0,0,0,3]}],"HOSPITALIZACION":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":120,"vals":[3,7,6,10,11,10,9,8,10,21,25]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":91,"vals":[11,4,4,11,5,5,5,10,9,14,13]}],"CENTRO QUIRURGICO":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":3,"vals":[0,0,0,2,0,0,0,0,0,1,0]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":1,"vals":[1,0,0,0,0,0,0,0,0,0,0]}]}},"td2":{"total":{"CONSULTA EXTERNA":[1387,1813,1883,1747,2471,2687,1955,1826,2228,1403,1239],"URGENCIAS / EMERGENCIA":[389,377,416,346,300,319,311,390,429,419,331],"HOSPITALIZACION":[10,7,8,18,15,14,10,18,14,30,34],"CENTRO QUIRURGICO":[1,0,0,1,0,0,0,0,0,1,0],"ALL":[1787,2197,2307,2112,2786,3020,2276,2234,2671,1853,1604]},"rows":{"ALL":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":16729,"vals":[1531,1741,1994,1787,1775,1799,1461,1186,1216,1207,1032]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":8117,"vals":[256,455,313,325,1011,1221,815,1048,1455,646,572]},{"name":"MAMOGRAFIA","area":"MAMO","total":1,"vals":[0,1,0,0,0,0,0,0,0,0,0]}],"CONSULTA EXTERNA":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":12931,"vals":[1137,1376,1601,1463,1494,1509,1185,808,831,814,713]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":7707,"vals":[250,436,282,284,977,1178,770,1018,1397,589,526]},{"name":"MAMOGRAFIA","area":"MAMO","total":1,"vals":[0,1,0,0,0,0,0,0,0,0,0]}],"URGENCIAS / EMERGENCIA":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":3710,"vals":[384,361,389,313,276,285,272,368,377,379,306]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":317,"vals":[5,16,27,33,24,34,39,22,52,40,25]}],"HOSPITALIZACION":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":92,"vals":[0,3,4,8,10,9,6,8,6,17,21]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":86,"vals":[10,4,4,10,5,5,4,10,8,13,13]}],"CENTRO QUIRURGICO":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":2,"vals":[0,0,0,1,0,0,0,0,0,1,0]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":1,"vals":[1,0,0,0,0,0,0,0,0,0,0]}]}},"td3":{"total":{"CONSULTA EXTERNA":[1063,1154,1345,1598,1457,1514,1241,1125,1332,1497,1415],"URGENCIAS / EMERGENCIA":[32,30,45,67,84,68,70,69,92,79,66],"HOSPITALIZACION":[3,4,2,2,1,1,3,0,4,5,4],"CENTRO QUIRURGICO":[0,0,0,1,0,0,0,0,0,0,0],"ALL":[1098,1188,1392,1668,1542,1583,1314,1194,1428,1581,1485]},"rows":{"ALL":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":10840,"vals":[827,953,1040,1185,978,1019,857,810,920,1174,1077]},{"name":"MAMOGRAFIA","area":"MAMO","total":2744,"vals":[235,183,240,313,322,302,236,219,297,191,206]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":1889,"vals":[36,52,112,170,242,262,221,165,211,216,202]}],"CONSULTA EXTERNA":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":10498,"vals":[801,925,1014,1153,947,989,827,776,882,1134,1050]},{"name":"MAMOGRAFIA","area":"MAMO","total":2739,"vals":[234,183,240,313,322,302,235,219,297,191,203]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":1504,"vals":[28,46,91,132,188,223,179,130,153,172,162]}],"URGENCIAS / EMERGENCIA":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":382,"vals":[8,6,21,37,54,39,42,35,57,43,40]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":315,"vals":[23,24,24,30,30,29,27,34,35,36,23]},{"name":"MAMOGRAFIA","area":"MAMO","total":5,"vals":[1,0,0,0,0,0,1,0,0,0,3]}],"HOSPITALIZACION":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":27,"vals":[3,4,2,2,1,1,3,0,3,4,4]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":2,"vals":[0,0,0,0,0,0,0,0,1,1,0]}],"CENTRO QUIRURGICO":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":1,"vals":[0,0,0,1,0,0,0,0,0,0,0]}]}},"td4":{"total":{"CONSULTA EXTERNA":[651,2151,1360,1349,1250,1325,1179,1273,1116,1047,964],"URGENCIAS / EMERGENCIA":[183,252,88,216,54,77,72,45,107,85,77],"HOSPITALIZACION":[8,9,7,17,13,11,8,12,10,30,31],"CENTRO QUIRURGICO":[0,0,0,0,0,0,0,0,0,1,0],"ALL":[842,2412,1455,1582,1317,1413,1259,1330,1233,1163,1072]},"rows":{"ALL":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":7725,"vals":[6,613,736,339,751,889,585,717,1098,1011,980]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":7351,"vals":[836,1798,718,1243,566,524,674,613,135,152,92]},{"name":"MAMOGRAFIA","area":"MAMO","total":4,"vals":[0,2,2,0,0,0,0,0,0,0,0]}],"CONSULTA EXTERNA":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":7315,"vals":[1,591,700,296,719,848,542,689,1040,956,933]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":6348,"vals":[650,1559,659,1053,531,477,637,584,76,91,31]},{"name":"MAMOGRAFIA","area":"MAMO","total":2,"vals":[0,1,1,0,0,0,0,0,0,0,0]},{"name":"MAMOGRAFIA","area":"MAMO","total":2,"vals":[0,1,1,0,0,0,0,0,0,0,0]}],"URGENCIAS / EMERGENCIA":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":935,"vals":[178,233,56,181,32,43,34,25,55,47,51]},{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":321,"vals":[5,19,32,35,22,34,38,20,52,38,26]}],"HOSPITALIZACION":[{"name":"ULTRASONIDO DIAGNOSTICO","area":"ULTRA","total":89,"vals":[0,3,4,8,10,7,5,8,6,17,21]},{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":67,"vals":[8,6,3,9,3,4,3,4,4,13,10]}],"CENTRO QUIRURGICO":[{"name":"RADIOLOGIA DIAGNOSTICA","area":"RAD","total":1,"vals":[0,0,0,0,0,0,0,0,0,1,0]}]}}};
 
-    let IPRESS_DB = {"ipressList":[{"name":"H.I ALBRECHT","total":19405,"vals":[1109,1618,1544,1433,2179,2333,1703,1908,2327,1749,1502],"areas":{"CONSULTA EXTERNA":{"total":15197,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":8155,"vals":[463,804,845,797,920,870,672,633,776,763,612]},{"name":"ULTRASONIDO DIAGNOSTICO","total":7041,"vals":[246,428,275,270,945,1130,710,868,1108,536,525]},{"name":"MAMOGRAFIA","total":1,"vals":[0,1,0,0,0,0,0,0,0,0,0]}]},"URGENCIAS / EMERGENCIA":{"total":4027,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":3712,"vals":[384,362,389,314,276,285,272,368,377,379,306]},{"name":"ULTRASONIDO DIAGNOSTICO","total":315,"vals":[5,16,27,33,23,34,39,21,52,40,25]}]},"HOSPITALIZACION":{"total":178,"mods":[{"name":"ULTRASONIDO DIAGNOSTICO","total":92,"vals":[0,3,4,8,10,9,6,8,6,17,21]},{"name":"RADIOLOGIA DIAGNOSTICA","total":86,"vals":[10,4,4,10,5,5,4,10,8,13,13]}]},"CENTRO QUIRURGICO":{"total":3,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":2,"vals":[0,0,0,1,0,0,0,0,0,1,0]},{"name":"ULTRASONIDO DIAGNOSTICO","total":1,"vals":[1,0,0,0,0,0,0,0,0,0,0]}]}}},{"name":"CAP III MET.TRUJILLO","total":4002,"vals":[551,571,618,574,570,521,424,170,2,0,1],"areas":{"CONSULTA EXTERNA":{"total":4002,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":3985,"vals":[551,570,617,573,570,516,420,168,0,0,0]},{"name":"ULTRASONIDO DIAGNOSTICO","total":17,"vals":[0,1,1,1,0,5,4,2,2,0,1]}]}}},{"name":"C.M. HUANCHACO","total":772,"vals":[123,2,136,93,2,126,90,3,52,45,100],"areas":{"CONSULTA EXTERNA":{"total":772,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":760,"vals":[123,2,136,93,1,123,89,1,47,45,100]},{"name":"ULTRASONIDO DIAGNOSTICO","total":12,"vals":[0,0,0,0,1,3,1,2,5,0,0]}]}}},{"name":"207","total":5,"vals":[0,0,0,0,0,0,0,0,0,5,0],"areas":{"CONSULTA EXTERNA":{"total":5,"mods":[{"name":"ULTRASONIDO DIAGNOSTICO","total":5,"vals":[0,0,0,0,0,0,0,0,0,5,0]}]}}},{"name":"POL. V.LARCO HERRERA","total":3,"vals":[0,0,0,0,1,1,1,0,0,0,0],"areas":{"CONSULTA EXTERNA":{"total":3,"mods":[{"name":"ULTRASONIDO DIAGNOSTICO","total":2,"vals":[0,0,0,0,1,1,0,0,0,0,0]},{"name":"RADIOLOGIA DIAGNOSTICA","total":1,"vals":[0,0,0,0,0,0,1,0,0,0,0]}]}}},{"name":"HOSP. V.DE LA PUERTA","total":3,"vals":[0,0,3,0,0,0,0,0,0,0,0],"areas":{"CONSULTA EXTERNA":{"total":3,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":3,"vals":[0,0,3,0,0,0,0,0,0,0,0]}]}}}]};
+    let IPRESS_DB = {"ipressList":[{"name":"H.I ALBRECHT","total":19873,"vals":[1113,1624,1550,1444,2203,2324,1748,2013,2549,1802,1503],"areas":{"CONSULTA EXTERNA":{"total":15665,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":8178,"vals":[463,804,845,796,923,870,675,638,783,768,613]},{"name":"ULTRASONIDO DIAGNOSTICO","total":7486,"vals":[250,435,281,283,965,1121,752,967,1323,584,525]},{"name":"MAMOGRAFIA","total":1,"vals":[0,1,0,0,0,0,0,0,0,0,0]}]},"URGENCIAS / EMERGENCIA":{"total":4027,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":3710,"vals":[384,361,389,313,276,285,272,368,377,379,306]},{"name":"ULTRASONIDO DIAGNOSTICO","total":317,"vals":[5,16,27,33,24,34,39,22,52,40,25]}]},"HOSPITALIZACION":{"total":178,"mods":[{"name":"ULTRASONIDO DIAGNOSTICO","total":92,"vals":[0,3,4,8,10,9,6,8,6,17,21]},{"name":"RADIOLOGIA DIAGNOSTICA","total":86,"vals":[10,4,4,10,5,5,4,10,8,13,13]}]},"CENTRO QUIRURGICO":{"total":3,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":2,"vals":[0,0,0,1,0,0,0,0,0,1,0]},{"name":"ULTRASONIDO DIAGNOSTICO","total":1,"vals":[1,0,0,0,0,0,0,0,0,0,0]}]}}},{"name":"CAP III MET.TRUJILLO","total":3996,"vals":[551,571,618,574,570,520,423,168,0,0,1],"areas":{"CONSULTA EXTERNA":{"total":3996,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":3985,"vals":[551,570,617,573,570,516,420,168,0,0,0]},{"name":"ULTRASONIDO DIAGNOSTICO","total":11,"vals":[0,1,1,1,0,4,3,0,0,0,1]}]}}},{"name":"C.M. HUANCHACO","total":761,"vals":[123,2,136,93,1,123,89,1,47,46,100],"areas":{"CONSULTA EXTERNA":{"total":761,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":761,"vals":[123,2,136,93,1,123,89,1,47,46,100]}]}}},{"name":"207","total":212,"vals":[0,0,0,1,12,53,15,51,75,5,0],"areas":{"CONSULTA EXTERNA":{"total":212,"mods":[{"name":"ULTRASONIDO DIAGNOSTICO","total":210,"vals":[0,0,0,0,12,53,15,51,74,5,0]},{"name":"RADIOLOGIA DIAGNOSTICA","total":2,"vals":[0,0,0,1,0,0,0,0,1,0,0]}]}}},{"name":"HOSP. V.DE LA PUERTA","total":3,"vals":[0,0,3,0,0,0,0,0,0,0,0],"areas":{"CONSULTA EXTERNA":{"total":3,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":3,"vals":[0,0,3,0,0,0,0,0,0,0,0]}]}}},{"name":"POL. V.LARCO HERRERA","total":1,"vals":[0,0,0,0,0,0,1,0,0,0,0],"areas":{"CONSULTA EXTERNA":{"total":1,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":1,"vals":[0,0,0,0,0,0,1,0,0,0,0]}]}}},{"name":"(EN BLANCO)","total":1,"vals":[0,0,0,0,0,0,0,1,0,0,0],"areas":{"CONSULTA EXTERNA":{"total":1,"mods":[{"name":"RADIOLOGIA DIAGNOSTICA","total":1,"vals":[0,0,0,0,0,0,0,1,0,0,0]}]}}}]};
 
-    let TOMA_DB = {"ALL":{"total":17053,"atendidos":14981,"desertados":907,"pendientes":13,"monthly":[1587,1792,2117,1831,1906,1821,1492,1202,1223,1252,830],"tecnologos":[{"name":"RAMIREZ MONCADA KAREN PAOLA","total":5617,"atendidos":5240,"desertados":375,"pendientes":2,"vals":[355,601,887,654,469,740,405,314,378,444,370],"monthlyAtendidos":[334,574,818,603,439,686,384,291,351,429,331],"monthlyDesertados":[21,27,67,51,30,54,21,23,27,15,39],"monthlyPendientes":[0,0,2,0,0,0,0,0,0,0,0]},{"name":"PERALTA GARAMENDI GANDHI ISABEL","total":5044,"atendidos":4626,"desertados":418,"pendientes":0,"vals":[636,576,170,620,340,715,767,478,386,270,86],"monthlyAtendidos":[581,518,158,549,315,639,710,459,364,253,80],"monthlyDesertados":[55,58,12,71,25,76,57,19,22,17,6],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"CALLIRGOS PAREDES LUIS ENRIQUE","total":4978,"atendidos":4855,"desertados":114,"pendientes":9,"vals":[484,517,812,469,567,322,252,366,425,434,330],"monthlyAtendidos":[476,505,798,458,552,302,242,356,422,429,315],"monthlyDesertados":[8,11,9,10,13,20,10,10,3,5,15],"monthlyPendientes":[0,1,5,1,2,0,0,0,0,0,0]},{"name":"(EN BLANCO) / OTROS","total":1152,"atendidos":0,"desertados":0,"pendientes":0,"vals":[112,98,248,88,268,44,68,44,34,104,44],"monthlyAtendidos":[0,0,0,0,0,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"VIZCONDE SICHA BRAYAN VICTOR","total":153,"atendidos":151,"desertados":0,"pendientes":2,"vals":[0,0,0,0,153,0,0,0,0,0,0],"monthlyAtendidos":[0,0,0,0,151,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,2,0,0,0,0,0,0]},{"name":"AGUILAR MAURICIO AGAPITO","total":109,"atendidos":109,"desertados":0,"pendientes":0,"vals":[0,0,0,0,109,0,0,0,0,0,0],"monthlyAtendidos":[0,0,0,0,109,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]}]},"CONSULTA EXTERNA":{"total":12682,"atendidos":11246,"desertados":889,"pendientes":13,"monthly":[1137,1377,1600,1462,1491,1509,1182,802,822,807,493],"tecnologos":[{"name":"RAMIREZ MONCADA KAREN PAOLA","total":4206,"atendidos":3835,"desertados":369,"pendientes":2,"vals":[239,448,671,535,376,616,313,212,271,283,242],"monthlyAtendidos":[218,421,603,484,348,562,292,192,244,268,203],"monthlyDesertados":[21,27,66,51,28,54,21,20,27,15,39],"monthlyPendientes":[0,0,2,0,0,0,0,0,0,0,0]},{"name":"PERALTA GARAMENDI GANDHI ISABEL","total":3882,"atendidos":3476,"desertados":406,"pendientes":0,"vals":[474,476,140,514,275,622,648,277,268,165,23],"monthlyAtendidos":[420,423,128,446,250,546,591,258,248,149,17],"monthlyDesertados":[54,53,12,68,25,76,57,19,20,16,6],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"CALLIRGOS PAREDES LUIS ENRIQUE","total":3798,"atendidos":3675,"desertados":114,"pendientes":9,"vals":[375,409,669,376,450,251,188,291,269,311,209],"monthlyAtendidos":[367,397,655,365,435,231,178,281,266,306,194],"monthlyDesertados":[8,11,9,10,13,20,10,10,3,5,15],"monthlyPendientes":[0,1,5,1,2,0,0,0,0,0,0]},{"name":"(EN BLANCO) / OTROS","total":534,"atendidos":0,"desertados":0,"pendientes":0,"vals":[49,44,120,37,128,20,33,22,14,48,19],"monthlyAtendidos":[0,0,0,0,0,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"VIZCONDE SICHA BRAYAN VICTOR","total":153,"atendidos":151,"desertados":0,"pendientes":2,"vals":[0,0,0,0,153,0,0,0,0,0,0],"monthlyAtendidos":[0,0,0,0,151,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,2,0,0,0,0,0,0]},{"name":"AGUILAR MAURICIO AGAPITO","total":109,"atendidos":109,"desertados":0,"pendientes":0,"vals":[0,0,0,0,109,0,0,0,0,0,0],"monthlyAtendidos":[0,0,0,0,109,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]}]},"URGENCIAS / EMERGENCIA":{"total":3707,"atendidos":3651,"desertados":16,"pendientes":0,"monthly":[384,362,389,314,276,285,272,368,376,379,302],"tecnologos":[{"name":"RAMIREZ MONCADA KAREN PAOLA","total":1383,"atendidos":1377,"desertados":6,"pendientes":0,"vals":[112,152,213,116,92,122,92,99,107,157,121],"monthlyAtendidos":[112,152,212,116,90,122,92,96,107,157,121],"monthlyDesertados":[0,0,1,0,2,0,0,3,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"CALLIRGOS PAREDES LUIS ENRIQUE","total":1154,"atendidos":1154,"desertados":0,"pendientes":0,"vals":[108,107,143,88,116,71,62,75,152,117,115],"monthlyAtendidos":[108,107,143,88,116,71,62,75,152,117,115],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"PERALTA GARAMENDI GANDHI ISABEL","total":1130,"atendidos":1120,"desertados":10,"pendientes":0,"vals":[157,98,30,103,63,90,117,194,114,101,63],"monthlyAtendidos":[156,94,30,100,63,90,117,194,113,100,63],"monthlyDesertados":[1,4,0,3,0,0,0,0,1,1,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"(EN BLANCO) / OTROS","total":40,"atendidos":0,"desertados":0,"pendientes":0,"vals":[7,5,3,7,5,2,1,0,3,4,3],"monthlyAtendidos":[0,0,0,0,0,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]}]},"HOSPITALIZACION":{"total":86,"atendidos":82,"desertados":2,"pendientes":0,"monthly":[10,4,4,10,5,5,4,10,8,13,13],"tecnologos":[{"name":"PERALTA GARAMENDI GANDHI ISABEL","total":32,"atendidos":30,"desertados":2,"pendientes":0,"vals":[5,2,0,3,2,3,2,7,4,4,0],"monthlyAtendidos":[5,1,0,3,2,3,2,7,3,4,0],"monthlyDesertados":[0,1,0,0,0,0,0,0,1,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"RAMIREZ MONCADA KAREN PAOLA","total":27,"atendidos":27,"desertados":0,"pendientes":0,"vals":[4,1,3,2,1,2,0,3,0,4,7],"monthlyAtendidos":[4,1,3,2,1,2,0,3,0,4,7],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"CALLIRGOS PAREDES LUIS ENRIQUE","total":25,"atendidos":25,"desertados":0,"pendientes":0,"vals":[1,1,0,5,1,0,2,0,4,5,6],"monthlyAtendidos":[1,1,0,5,1,0,2,0,4,5,6],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"(EN BLANCO) / OTROS","total":2,"atendidos":0,"desertados":0,"pendientes":0,"vals":[0,0,1,0,1,0,0,0,0,0,0],"monthlyAtendidos":[0,0,0,0,0,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]}]},"CENTRO QUIRURGICO":{"total":2,"atendidos":2,"desertados":0,"pendientes":0,"monthly":[0,0,0,1,0,0,0,0,0,1,0],"tecnologos":[{"name":"RAMIREZ MONCADA KAREN PAOLA","total":1,"atendidos":1,"desertados":0,"pendientes":0,"vals":[0,0,0,1,0,0,0,0,0,0,0],"monthlyAtendidos":[0,0,0,1,0,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"CALLIRGOS PAREDES LUIS ENRIQUE","total":1,"atendidos":1,"desertados":0,"pendientes":0,"vals":[0,0,0,0,0,0,0,0,0,1,0],"monthlyAtendidos":[0,0,0,0,0,0,0,0,0,1,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]}]}};
+    let TOMA_DB = {"ALL":{"total":15947,"atendidos":15030,"desertados":904,"pendientes":13,"monthly":[1475,1693,1869,1742,1641,1778,1427,1166,1199,1170,787],"tecnologos":[{"name":"RAMIREZ MONCADA KAREN PAOLA","total":5640,"atendidos":5261,"desertados":377,"pendientes":2,"vals":[355,601,887,653,472,743,406,318,382,453,370],"monthlyAtendidos":[334,574,818,602,440,689,385,294,357,437,331],"monthlyDesertados":[21,27,67,51,32,54,21,24,25,16,39],"monthlyPendientes":[0,0,2,0,0,0,0,0,0,0,0]},{"name":"PERALTA GARAMENDI GANDHI ISABEL","total":5041,"atendidos":4629,"desertados":412,"pendientes":0,"vals":[636,575,170,620,340,713,766,478,386,271,86],"monthlyAtendidos":[581,517,158,549,315,639,711,459,365,255,80],"monthlyDesertados":[55,58,12,71,25,74,55,19,21,16,6],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"CALLIRGOS PAREDES LUIS ENRIQUE","total":5004,"atendidos":4880,"desertados":115,"pendientes":9,"vals":[484,517,812,469,567,322,255,370,431,446,331],"monthlyAtendidos":[476,505,798,458,552,302,244,360,428,441,316],"monthlyDesertados":[8,11,9,10,13,20,11,10,3,5,15],"monthlyPendientes":[0,1,5,1,2,0,0,0,0,0,0]},{"name":"VIZCONDE SICHA BRAYAN VICTOR","total":153,"atendidos":151,"desertados":0,"pendientes":2,"vals":[0,0,0,0,153,0,0,0,0,0,0],"monthlyAtendidos":[0,0,0,0,151,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,2,0,0,0,0,0,0]},{"name":"AGUILAR MAURICIO AGAPITO","total":109,"atendidos":109,"desertados":0,"pendientes":0,"vals":[0,0,0,0,109,0,0,0,0,0,0],"monthlyAtendidos":[0,0,0,0,109,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]}]},"CONSULTA EXTERNA":{"total":12699,"atendidos":11297,"desertados":886,"pendientes":13,"monthly":[1137,1377,1600,1462,1494,1509,1184,808,827,807,494],"tecnologos":[{"name":"CALLIRGOS PAREDES LUIS ENRIQUE","total":4327,"atendidos":3700,"desertados":115,"pendientes":9,"vals":[424,453,789,413,578,270,223,315,284,349,229],"monthlyAtendidos":[367,397,655,365,435,231,180,285,272,318,195],"monthlyDesertados":[8,11,9,10,13,20,11,10,3,5,15],"monthlyPendientes":[0,1,5,1,2,0,0,0,0,0,0]},{"name":"RAMIREZ MONCADA KAREN PAOLA","total":4230,"atendidos":3857,"desertados":371,"pendientes":2,"vals":[239,448,671,535,379,619,314,216,275,292,242],"monthlyAtendidos":[218,421,603,484,349,565,293,195,250,276,203],"monthlyDesertados":[21,27,66,51,30,54,21,21,25,16,39],"monthlyPendientes":[0,0,2,0,0,0,0,0,0,0,0]},{"name":"PERALTA GARAMENDI GANDHI ISABEL","total":3880,"atendidos":3480,"desertados":400,"pendientes":0,"vals":[474,476,140,514,275,620,647,277,268,166,23],"monthlyAtendidos":[420,423,128,446,250,546,592,258,249,151,17],"monthlyDesertados":[54,53,12,68,25,74,55,19,19,15,6],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"VIZCONDE SICHA BRAYAN VICTOR","total":153,"atendidos":151,"desertados":0,"pendientes":2,"vals":[0,0,0,0,153,0,0,0,0,0,0],"monthlyAtendidos":[0,0,0,0,151,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,2,0,0,0,0,0,0]},{"name":"AGUILAR MAURICIO AGAPITO","total":109,"atendidos":109,"desertados":0,"pendientes":0,"vals":[0,0,0,0,109,0,0,0,0,0,0],"monthlyAtendidos":[0,0,0,0,109,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]}]},"URGENCIAS / EMERGENCIA":{"total":3705,"atendidos":3649,"desertados":16,"pendientes":0,"monthly":[384,361,389,313,276,285,272,368,376,379,302],"tecnologos":[{"name":"RAMIREZ MONCADA KAREN PAOLA","total":1382,"atendidos":1376,"desertados":6,"pendientes":0,"vals":[112,152,213,115,92,122,92,99,107,157,121],"monthlyAtendidos":[112,152,212,115,90,122,92,96,107,157,121],"monthlyDesertados":[0,0,1,0,2,0,0,3,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"CALLIRGOS PAREDES LUIS ENRIQUE","total":1194,"atendidos":1154,"desertados":0,"pendientes":0,"vals":[115,112,146,95,121,73,63,75,155,121,118],"monthlyAtendidos":[108,107,143,88,116,71,62,75,152,117,115],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"PERALTA GARAMENDI GANDHI ISABEL","total":1129,"atendidos":1119,"desertados":10,"pendientes":0,"vals":[157,97,30,103,63,90,117,194,114,101,63],"monthlyAtendidos":[156,93,30,100,63,90,117,194,113,100,63],"monthlyDesertados":[1,4,0,3,0,0,0,0,1,1,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]}]},"HOSPITALIZACION":{"total":86,"atendidos":82,"desertados":2,"pendientes":0,"monthly":[10,4,4,10,5,5,4,10,8,13,13],"tecnologos":[{"name":"PERALTA GARAMENDI GANDHI ISABEL","total":32,"atendidos":30,"desertados":2,"pendientes":0,"vals":[5,2,0,3,2,3,2,7,4,4,0],"monthlyAtendidos":[5,1,0,3,2,3,2,7,3,4,0],"monthlyDesertados":[0,1,0,0,0,0,0,0,1,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"RAMIREZ MONCADA KAREN PAOLA","total":27,"atendidos":27,"desertados":0,"pendientes":0,"vals":[4,1,3,2,1,2,0,3,0,4,7],"monthlyAtendidos":[4,1,3,2,1,2,0,3,0,4,7],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"CALLIRGOS PAREDES LUIS ENRIQUE","total":27,"atendidos":25,"desertados":0,"pendientes":0,"vals":[1,1,1,5,2,0,2,0,4,5,6],"monthlyAtendidos":[1,1,0,5,1,0,2,0,4,5,6],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]}]},"CENTRO QUIRURGICO":{"total":2,"atendidos":2,"desertados":0,"pendientes":0,"monthly":[0,0,0,1,0,0,0,0,0,1,0],"tecnologos":[{"name":"RAMIREZ MONCADA KAREN PAOLA","total":1,"atendidos":1,"desertados":0,"pendientes":0,"vals":[0,0,0,1,0,0,0,0,0,0,0],"monthlyAtendidos":[0,0,0,1,0,0,0,0,0,0,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]},{"name":"CALLIRGOS PAREDES LUIS ENRIQUE","total":1,"atendidos":1,"desertados":0,"pendientes":0,"vals":[0,0,0,0,0,0,0,0,0,1,0],"monthlyAtendidos":[0,0,0,0,0,0,0,0,0,1,0],"monthlyDesertados":[0,0,0,0,0,0,0,0,0,0,0],"monthlyPendientes":[0,0,0,0,0,0,0,0,0,0,0]}]}};
 
-    let PROCEDURES_DB = {"td1":{"ALL":[{"name":"ECOGRAFIA TRANSVAGINAL","total":3390,"vals":[284,324,300,374,354,386,195,258,313,274,328]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":3363,"vals":[142,199,229,274,336,425,269,332,503,400,254]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":2320,"vals":[203,228,225,255,295,288,246,170,155,145,110]},{"name":"MAMOGRAFIA DE TAMIZAJE, BILATERAL (2 IMAGENES DE CADA SENO)","total":2238,"vals":[132,138,143,251,289,242,215,191,274,181,182]},{"name":"ECOGRAFIA, MAMAS (UNILATERAL O BILATERAL), RASTREO B Y/O EN TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN.","total":2147,"vals":[143,118,124,207,240,301,176,180,292,161,205]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":1747,"vals":[121,122,92,85,186,197,208,210,218,171,137]},{"name":"ECOGRAFÃA RENAL Y RETROPERITONEAL FOCALIZADA AL Ã“RGANO BLANCO","total":1428,"vals":[88,97,67,76,121,133,152,182,216,167,129]},{"name":"COLUMNA VERTEBRAL LUMBOSACRAL; INCIDENCIA FRONTAL, LATERAL Y OBLICUA.","total":1267,"vals":[103,121,141,111,162,136,112,89,93,109,90]},{"name":"RX DE AMBAS RODILLAS ANTERO POSTERIOR","total":1150,"vals":[86,82,118,114,150,138,117,92,99,83,71]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":967,"vals":[25,40,59,59,116,138,106,114,125,101,84]}],"CONSULTA EXTERNA":[{"name":"ECOGRAFIA TRANSVAGINAL","total":3380,"vals":[284,324,300,374,354,386,193,257,309,273,326]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":3169,"vals":[128,187,217,263,320,404,251,319,478,366,236]},{"name":"MAMOGRAFIA DE TAMIZAJE, BILATERAL (2 IMAGENES DE CADA SENO)","total":2234,"vals":[132,138,143,251,289,242,214,191,274,181,179]},{"name":"ECOGRAFIA, MAMAS (UNILATERAL O BILATERAL), RASTREO B Y/O EN TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN.","total":2125,"vals":[141,116,122,207,237,301,175,178,288,161,199]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":1710,"vals":[120,120,90,84,185,190,206,208,210,168,129]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":1671,"vals":[126,148,141,191,238,229,195,120,98,103,82]},{"name":"ECOGRAFÃA RENAL Y RETROPERITONEAL FOCALIZADA AL Ã“RGANO BLANCO","total":1397,"vals":[88,94,64,75,118,129,151,180,210,166,122]},{"name":"COLUMNA VERTEBRAL LUMBOSACRAL; INCIDENCIA FRONTAL, LATERAL Y OBLICUA.","total":1228,"vals":[98,117,140,110,161,133,109,82,86,103,89]},{"name":"RX DE AMBAS RODILLAS ANTERO POSTERIOR","total":1142,"vals":[86,82,116,114,150,137,116,91,96,83,71]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":877,"vals":[22,34,52,52,112,125,96,105,119,80,80]}],"URGENCIAS / EMERGENCIA":[{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":628,"vals":[74,80,82,60,54,58,50,48,56,41,25]},{"name":"EXAMEN RADIOLOGICO, TOBILLO; COMPLETO, MINIMO DE TRES VISTAS","total":247,"vals":[23,20,31,24,22,21,15,28,21,20,22]},{"name":"PARRILLA COSTAL, UNILATERAL; DOS VISTAS, INCIDENCIA FRONTAL Y OBLICUA.","total":238,"vals":[28,28,19,16,14,20,22,19,20,31,21]},{"name":"RX DE PIE DOS INCIDENCIAS","total":210,"vals":[19,26,20,10,18,12,18,22,26,24,15]},{"name":"RX SIMPLE DE TOBILLO","total":205,"vals":[15,20,9,17,15,10,16,23,31,31,18]},{"name":"RX DE HOMBRO DOS INCIDENCIAS","total":182,"vals":[28,24,13,15,16,7,8,17,22,18,14]},{"name":"EXAMEN RADIOLOGICO, PIE; COMPLETO, MINIMO DE TRES VISTAS","total":172,"vals":[13,12,20,10,17,22,11,14,9,18,26]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":164,"vals":[14,10,12,9,13,21,15,10,21,28,11]},{"name":"EXAMEN RADIOLOGICO, MUÃ‘ECA; COMPLETO, MINIMO DE TRES VISTAS","total":160,"vals":[16,17,11,11,15,14,14,15,18,15,14]},{"name":"RX SIMPLE DE MANO","total":140,"vals":[16,7,16,11,4,14,10,20,20,16,6]}],"HOSPITALIZACION":[{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":30,"vals":[0,2,0,2,3,0,3,3,4,6,7]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":21,"vals":[3,0,2,4,3,1,1,2,1,1,3]},{"name":"EXAMEN RADIOLOGICO DE TORAX PORTATIL; INCIDENCIA FRONTAL","total":20,"vals":[0,0,1,2,0,0,4,3,2,4,4]},{"name":"ECOGRAFIA RENAL","total":17,"vals":[0,0,2,1,1,0,2,2,1,3,5]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":16,"vals":[0,2,1,0,1,3,0,2,0,5,2]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA SUPERIOR","total":11,"vals":[0,3,0,0,1,2,2,1,0,1,1]},{"name":"ECOGRAFIA, TEJIDOS BLANDOS DE LA CABEZA Y CUELLO (P. EJ., TIROIDES, PARATIROIDES, PAROTIDAS), RASTREO B Y/O DE TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN","total":10,"vals":[2,0,1,3,1,0,0,0,0,1,2]},{"name":"TOMOGRAFIA AXIAL COMPUTARIZADA, CABEZA O CEREBRO; SIN MATERIAL DE CONTRASTE","total":10,"vals":[0,0,0,0,2,2,2,0,1,3,0]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":7,"vals":[0,0,1,1,0,2,0,0,0,1,2]},{"name":"ECOGRAFIA VESICAL","total":7,"vals":[0,0,1,0,0,1,1,0,1,1,2]}],"CENTRO QUIRURGICO":[{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":1,"vals":[1,0,0,0,0,0,0,0,0,0,0]},{"name":"TORAX, DOS VISTAS, INCIDENCIA FRONTAL Y LATERAL; CON PROCEDIMIENTO LORDOTICO APICAL.","total":1,"vals":[0,0,0,1,0,0,0,0,0,0,0]},{"name":"EXAMEN RADIOLOGICO DE TORAX PORTATIL; INCIDENCIA FRONTAL","total":1,"vals":[0,0,0,1,0,0,0,0,0,0,0]},{"name":"RX SIMPLE DE HUMERO PROXIMAL/DISTAL","total":1,"vals":[0,0,0,0,0,0,0,0,0,1,0]}]},"td2":{"ALL":[{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":1965,"vals":[194,208,202,228,244,227,192,133,132,121,84]},{"name":"ECOGRAFIA TRANSVAGINAL","total":1660,"vals":[4,13,7,46,225,244,119,212,268,232,290]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":1313,"vals":[57,84,86,54,160,263,141,190,211,49,18]},{"name":"COLUMNA VERTEBRAL LUMBOSACRAL; INCIDENCIA FRONTAL, LATERAL Y OBLICUA.","total":1128,"vals":[103,110,132,102,146,121,89,80,78,92,75]},{"name":"RX DE AMBAS RODILLAS ANTERO POSTERIOR","total":1051,"vals":[84,80,113,103,140,118,109,87,87,73,57]},{"name":"RX COLUMNA LUMBO-SACRA F/P","total":784,"vals":[78,63,108,93,55,113,101,31,50,34,58]},{"name":"TORAX, DOS VISTAS, INCIDENCIA FRONTAL Y LATERAL.","total":717,"vals":[60,159,121,121,51,63,30,25,31,25,31]},{"name":"COLUMNA VERTEBRAL CERVICAL; INCIDENCIA ANTEROPOSTERIOR, LATERAL Y OBLICUA.","total":712,"vals":[59,51,66,97,84,91,80,47,48,51,38]},{"name":"RX DE HOMBRO DOS INCIDENCIAS","total":606,"vals":[60,62,67,52,73,70,38,42,54,48,40]},{"name":"EXAMEN RADIOLOGICO DE RODILLA, 3 INCIDENCIAS","total":558,"vals":[66,41,58,71,50,57,42,42,41,51,39]}],"CONSULTA EXTERNA":[{"name":"ECOGRAFIA TRANSVAGINAL","total":1657,"vals":[4,13,7,46,225,244,119,211,268,232,288]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":1364,"vals":[120,136,124,165,195,170,146,86,77,81,64]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":1200,"vals":[55,77,79,50,150,250,127,184,191,31,6]},{"name":"COLUMNA VERTEBRAL LUMBOSACRAL; INCIDENCIA FRONTAL, LATERAL Y OBLICUA.","total":1091,"vals":[98,106,131,102,145,118,86,73,72,86,74]},{"name":"RX DE AMBAS RODILLAS ANTERO POSTERIOR","total":1044,"vals":[84,80,111,103,140,118,108,86,84,73,57]},{"name":"RX COLUMNA LUMBO-SACRA F/P","total":710,"vals":[72,61,96,87,54,103,90,24,42,29,52]},{"name":"COLUMNA VERTEBRAL CERVICAL; INCIDENCIA ANTEROPOSTERIOR, LATERAL Y OBLICUA.","total":699,"vals":[58,51,64,95,83,91,78,46,47,50,36]},{"name":"TORAX, DOS VISTAS, INCIDENCIA FRONTAL Y LATERAL.","total":600,"vals":[53,137,105,115,41,59,22,16,22,17,13]},{"name":"ECOGRAFIA, MAMAS (UNILATERAL O BILATERAL), RASTREO B Y/O EN TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN.","total":540,"vals":[57,50,35,25,79,99,24,40,115,16,0]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":497,"vals":[34,45,17,10,76,83,67,57,75,18,15]}],"URGENCIAS / EMERGENCIA":[{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":581,"vals":[72,72,76,59,46,56,45,45,54,39,17]},{"name":"PARRILLA COSTAL, UNILATERAL; DOS VISTAS, INCIDENCIA FRONTAL Y OBLICUA.","total":217,"vals":[26,27,17,14,12,17,19,19,19,30,17]},{"name":"EXAMEN RADIOLOGICO, TOBILLO; COMPLETO, MINIMO DE TRES VISTAS","total":216,"vals":[22,19,27,20,21,17,12,25,16,18,19]},{"name":"RX SIMPLE DE TOBILLO","total":182,"vals":[15,19,9,17,11,8,11,21,26,29,16]},{"name":"RX DE PIE DOS INCIDENCIAS","total":179,"vals":[16,22,16,9,15,12,16,18,23,21,11]},{"name":"RX DE HOMBRO DOS INCIDENCIAS","total":166,"vals":[26,21,13,12,14,6,7,16,21,17,13]},{"name":"EXAMEN RADIOLOGICO, PIE; COMPLETO, MINIMO DE TRES VISTAS","total":150,"vals":[12,11,19,7,14,20,10,10,8,17,22]},{"name":"EXAMEN RADIOLOGICO, MUÃ‘ECA; COMPLETO, MINIMO DE TRES VISTAS","total":145,"vals":[14,16,7,10,13,13,11,15,17,15,14]},{"name":"RX SIMPLE DE MANO","total":127,"vals":[15,4,14,11,4,11,10,20,18,14,6]},{"name":"EXAMEN RADIOLOGICO DE TORAX PORTATIL; INCIDENCIA FRONTAL","total":124,"vals":[9,10,11,10,9,11,11,13,11,15,14]}],"HOSPITALIZACION":[{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":24,"vals":[0,1,0,1,3,0,3,3,4,5,4]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":20,"vals":[2,0,2,4,3,1,1,2,1,1,3]},{"name":"EXAMEN RADIOLOGICO DE TORAX PORTATIL; INCIDENCIA FRONTAL","total":19,"vals":[0,0,1,2,0,0,3,3,2,4,4]},{"name":"ECOGRAFIA RENAL","total":16,"vals":[0,0,2,1,1,0,2,2,1,2,5]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":13,"vals":[0,1,0,0,1,3,0,2,0,4,2]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA SUPERIOR","total":7,"vals":[0,1,0,0,1,2,0,1,0,1,1]},{"name":"ECOGRAFIA, TEJIDOS BLANDOS DE LA CABEZA Y CUELLO (P. EJ., TIROIDES, PARATIROIDES, PAROTIDAS), RASTREO B Y/O DE TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN","total":7,"vals":[0,0,1,2,1,0,0,0,0,1,2]},{"name":"EXAMEN RADIOLOGICO, ABDOMEN; COMPLETO, INCLUYENDO EN POSICION DE DECUBITO Y/O ERGUIDA","total":6,"vals":[2,1,0,1,2,0,0,0,0,0,0]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":6,"vals":[0,0,1,1,0,1,0,0,0,1,2]},{"name":"ECOGRAFIA VESICAL","total":6,"vals":[0,0,0,0,0,1,1,0,1,1,2]}],"CENTRO QUIRURGICO":[{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":1,"vals":[1,0,0,0,0,0,0,0,0,0,0]},{"name":"TORAX, DOS VISTAS, INCIDENCIA FRONTAL Y LATERAL; CON PROCEDIMIENTO LORDOTICO APICAL.","total":1,"vals":[0,0,0,1,0,0,0,0,0,0,0]},{"name":"RX SIMPLE DE HUMERO PROXIMAL/DISTAL","total":1,"vals":[0,0,0,0,0,0,0,0,0,1,0]}]},"td3":{"ALL":[{"name":"MAMOGRAFIA DE TAMIZAJE, BILATERAL (2 IMAGENES DE CADA SENO)","total":2238,"vals":[132,138,143,251,289,242,215,191,274,181,182]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":2050,"vals":[85,115,143,220,176,162,128,142,292,351,236]},{"name":"ECOGRAFIA TRANSVAGINAL","total":1730,"vals":[280,311,293,328,129,142,76,46,45,42,38]},{"name":"ECOGRAFIA, MAMAS (UNILATERAL O BILATERAL), RASTREO B Y/O EN TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN.","total":1599,"vals":[86,66,89,182,160,202,152,140,173,145,204]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":1231,"vals":[86,77,74,74,110,111,139,152,138,152,118]},{"name":"ECOGRAFÃA RENAL Y RETROPERITONEAL FOCALIZADA AL Ã“RGANO BLANCO","total":969,"vals":[58,45,53,60,57,62,105,125,147,150,107]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":558,"vals":[16,20,33,28,62,85,62,56,64,73,59]},{"name":"ECOGRAFIA VESICAL","total":486,"vals":[26,29,32,31,27,40,42,80,72,53,54]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA SUPERIOR","total":380,"vals":[3,27,27,31,43,24,29,48,50,49,49]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":355,"vals":[9,20,23,27,51,61,54,37,23,24,26]}],"CONSULTA EXTERNA":[{"name":"MAMOGRAFIA DE TAMIZAJE, BILATERAL (2 IMAGENES DE CADA SENO)","total":2234,"vals":[132,138,143,251,289,242,214,191,274,181,179]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":1969,"vals":[73,110,138,213,170,154,124,135,287,335,230]},{"name":"ECOGRAFIA TRANSVAGINAL","total":1723,"vals":[280,311,293,328,129,142,74,46,41,41,38]},{"name":"ECOGRAFIA, MAMAS (UNILATERAL O BILATERAL), RASTREO B Y/O EN TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN.","total":1585,"vals":[84,66,87,182,158,202,151,138,173,145,199]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":1213,"vals":[86,75,73,74,109,107,139,151,135,150,114]},{"name":"ECOGRAFÃA RENAL Y RETROPERITONEAL FOCALIZADA AL Ã“RGANO BLANCO","total":956,"vals":[58,44,52,59,56,62,105,124,145,149,102]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":521,"vals":[14,16,27,27,61,81,58,51,60,67,59]},{"name":"ECOGRAFIA VESICAL","total":481,"vals":[25,29,31,31,26,40,42,79,71,53,54]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA SUPERIOR","total":363,"vals":[3,23,27,28,41,23,27,44,49,49,49]},{"name":"MAMOGRAFIA, UNILATERAL","total":329,"vals":[78,38,86,47,13,30,11,19,6,0,1]}],"URGENCIAS / EMERGENCIA":[{"name":"ECOGRAFIA ABDOMINAL REGIONAL (POR CUADRANES)","total":90,"vals":[1,14,11,9,12,5,11,9,10,6,2]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":75,"vals":[12,4,5,6,6,8,4,7,5,15,3]},{"name":"TOMOGRAFIA AXIAL COMPUTARIZADA, CABEZA O CEREBRO; SIN MATERIAL DE CONTRASTE","total":54,"vals":[6,2,4,8,4,11,1,1,2,9,6]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":47,"vals":[2,8,6,1,8,2,5,3,2,2,8]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":34,"vals":[2,3,5,1,1,4,4,5,4,5,0]},{"name":"RX DE PIE DOS INCIDENCIAS","total":31,"vals":[3,4,4,1,3,0,2,4,3,3,4]},{"name":"EXAMEN RADIOLOGICO, TOBILLO; COMPLETO, MINIMO DE TRES VISTAS","total":31,"vals":[1,1,4,4,1,4,3,3,5,2,3]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA INFERIOR","total":26,"vals":[1,0,1,5,1,5,3,2,3,2,3]},{"name":"RX SIMPLE DE DEDOS","total":23,"vals":[1,0,2,2,6,2,1,1,3,4,1]},{"name":"RX SIMPLE DE TOBILLO","total":23,"vals":[0,1,0,0,4,2,5,2,5,2,2]}],"HOSPITALIZACION":[{"name":"TOMOGRAFIA AXIAL COMPUTARIZADA, CABEZA O CEREBRO; SIN MATERIAL DE CONTRASTE","total":10,"vals":[0,0,0,0,2,2,2,0,1,3,0]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":6,"vals":[0,1,0,1,0,0,0,0,0,1,3]},{"name":"TOMOGRAFIA COMPUTARIZADA DE ABDOMEN Y PELVIS, CON MATERIAL(ES) DE CONTRASTE","total":6,"vals":[0,0,0,1,1,0,0,2,0,2,0]},{"name":"ECOGRAFIA TRANSVAGINAL","total":5,"vals":[0,0,0,0,0,0,1,0,3,1,0]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA SUPERIOR","total":4,"vals":[0,2,0,0,0,0,2,0,0,0,0]},{"name":"ECOGRAFIA DOPPLER (DUPLEX) DE LAS ARTERIAS DE LAS EXTREMIDADES INFERIORES O DE INJERTOS DE DERIVACION ARTERIAL; ESTUDIO UNILATERAL O LIMITADO","total":4,"vals":[0,0,0,0,0,0,0,0,2,2,0]},{"name":"ECOGRAFIA, TEJIDOS BLANDOS DE LA CABEZA Y CUELLO (P. EJ., TIROIDES, PARATIROIDES, PAROTIDAS), RASTREO B Y/O DE TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN","total":3,"vals":[2,0,0,1,0,0,0,0,0,0,0]},{"name":"TOMOGRAFIA AXIAL COMPUTARIZADA, CABEZA O CEREBRO; CON MATERIALES DE CONTRASTE","total":3,"vals":[1,0,0,0,0,0,0,1,0,1,0]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":3,"vals":[0,1,1,0,0,0,0,0,0,1,0]},{"name":"IMAGENES POR RESONANCIA MAGNETICA (P. EJ., DE PROTONES), ABDOMEN SIN MATERIAL DE CONTRASTE  SEGUIDA DE MATERIALES DE CONTRASTE Y SECCIONES ADICIONALES.","total":3,"vals":[0,0,1,0,1,0,0,1,0,0,0]}],"CENTRO QUIRURGICO":[{"name":"EXAMEN RADIOLOGICO DE TORAX PORTATIL; INCIDENCIA FRONTAL","total":1,"vals":[0,0,0,1,0,0,0,0,0,0,0]}]}};
+    let PROCEDURES_DB = {"td1":{"ALL":[{"name":"ECOGRAFIA TRANSVAGINAL","total":3390,"vals":[284,324,300,374,354,386,195,258,313,274,328]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":3363,"vals":[142,199,229,274,336,425,269,332,503,400,254]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":2320,"vals":[203,228,225,254,295,288,246,171,155,145,110]},{"name":"MAMOGRAFIA DE TAMIZAJE, BILATERAL (2 IMAGENES DE CADA SENO)","total":2238,"vals":[132,138,143,251,289,242,215,191,274,181,182]},{"name":"ECOGRAFIA, MAMAS (UNILATERAL O BILATERAL), RASTREO B Y/O EN TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN.","total":2147,"vals":[143,118,124,207,240,301,176,180,292,161,205]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":1746,"vals":[121,121,92,85,186,197,208,210,218,171,137]},{"name":"ECOGRAFÃA RENAL Y RETROPERITONEAL FOCALIZADA AL Ã“RGANO BLANCO","total":1427,"vals":[88,97,66,76,121,133,152,182,216,167,129]},{"name":"COLUMNA VERTEBRAL LUMBOSACRAL; INCIDENCIA FRONTAL, LATERAL Y OBLICUA.","total":1267,"vals":[103,121,141,111,162,136,112,89,93,109,90]},{"name":"RX DE AMBAS RODILLAS ANTERO POSTERIOR","total":1150,"vals":[86,82,118,114,150,138,117,92,99,83,71]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":967,"vals":[25,40,59,59,116,138,106,114,125,101,84]}],"CONSULTA EXTERNA":[{"name":"ECOGRAFIA TRANSVAGINAL","total":3380,"vals":[284,324,300,374,354,386,193,257,309,273,326]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":3169,"vals":[128,187,217,263,320,404,251,319,478,366,236]},{"name":"MAMOGRAFIA DE TAMIZAJE, BILATERAL (2 IMAGENES DE CADA SENO)","total":2234,"vals":[132,138,143,251,289,242,214,191,274,181,179]},{"name":"ECOGRAFIA, MAMAS (UNILATERAL O BILATERAL), RASTREO B Y/O EN TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN.","total":2125,"vals":[141,116,122,207,237,301,175,178,288,161,199]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":1710,"vals":[120,120,90,84,185,190,206,208,210,168,129]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":1672,"vals":[126,148,141,191,238,229,195,121,98,103,82]},{"name":"ECOGRAFÃA RENAL Y RETROPERITONEAL FOCALIZADA AL Ã“RGANO BLANCO","total":1396,"vals":[88,94,63,75,118,129,151,180,210,166,122]},{"name":"COLUMNA VERTEBRAL LUMBOSACRAL; INCIDENCIA FRONTAL, LATERAL Y OBLICUA.","total":1228,"vals":[98,117,140,110,161,133,109,82,86,103,89]},{"name":"RX DE AMBAS RODILLAS ANTERO POSTERIOR","total":1142,"vals":[86,82,116,114,150,137,116,91,96,83,71]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":877,"vals":[22,34,52,52,112,125,96,105,119,80,80]}],"URGENCIAS / EMERGENCIA":[{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":627,"vals":[74,80,82,59,54,58,50,48,56,41,25]},{"name":"EXAMEN RADIOLOGICO, TOBILLO; COMPLETO, MINIMO DE TRES VISTAS","total":247,"vals":[23,20,31,24,22,21,15,28,21,20,22]},{"name":"PARRILLA COSTAL, UNILATERAL; DOS VISTAS, INCIDENCIA FRONTAL Y OBLICUA.","total":238,"vals":[28,28,19,16,14,20,22,19,20,31,21]},{"name":"RX DE PIE DOS INCIDENCIAS","total":210,"vals":[19,26,20,10,18,12,18,22,26,24,15]},{"name":"RX SIMPLE DE TOBILLO","total":205,"vals":[15,20,9,17,15,10,16,23,31,31,18]},{"name":"RX DE HOMBRO DOS INCIDENCIAS","total":182,"vals":[28,24,13,15,16,7,8,17,22,18,14]},{"name":"EXAMEN RADIOLOGICO, PIE; COMPLETO, MINIMO DE TRES VISTAS","total":172,"vals":[13,12,20,10,17,22,11,14,9,18,26]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":164,"vals":[14,10,12,9,13,21,15,10,21,28,11]},{"name":"EXAMEN RADIOLOGICO, MUÃ‘ECA; COMPLETO, MINIMO DE TRES VISTAS","total":160,"vals":[16,17,11,11,15,14,14,15,18,15,14]},{"name":"RX SIMPLE DE MANO","total":140,"vals":[16,7,16,11,4,14,10,20,20,16,6]}],"HOSPITALIZACION":[{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":30,"vals":[0,2,0,2,3,0,3,3,4,6,7]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":21,"vals":[3,0,2,4,3,1,1,2,1,1,3]},{"name":"EXAMEN RADIOLOGICO DE TORAX PORTATIL; INCIDENCIA FRONTAL","total":20,"vals":[0,0,1,2,0,0,4,3,2,4,4]},{"name":"ECOGRAFIA RENAL","total":17,"vals":[0,0,2,1,1,0,2,2,1,3,5]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":16,"vals":[0,2,1,0,1,3,0,2,0,5,2]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA SUPERIOR","total":11,"vals":[0,3,0,0,1,2,2,1,0,1,1]},{"name":"ECOGRAFIA, TEJIDOS BLANDOS DE LA CABEZA Y CUELLO (P. EJ., TIROIDES, PARATIROIDES, PAROTIDAS), RASTREO B Y/O DE TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN","total":10,"vals":[2,0,1,3,1,0,0,0,0,1,2]},{"name":"TOMOGRAFIA AXIAL COMPUTARIZADA, CABEZA O CEREBRO; SIN MATERIAL DE CONTRASTE","total":10,"vals":[0,0,0,0,2,2,2,0,1,3,0]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":7,"vals":[0,0,1,1,0,2,0,0,0,1,2]},{"name":"ECOGRAFIA VESICAL","total":7,"vals":[0,0,1,0,0,1,1,0,1,1,2]}],"CENTRO QUIRURGICO":[{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":1,"vals":[1,0,0,0,0,0,0,0,0,0,0]},{"name":"TORAX, DOS VISTAS, INCIDENCIA FRONTAL Y LATERAL; CON PROCEDIMIENTO LORDOTICO APICAL.","total":1,"vals":[0,0,0,1,0,0,0,0,0,0,0]},{"name":"EXAMEN RADIOLOGICO DE TORAX PORTATIL; INCIDENCIA FRONTAL","total":1,"vals":[0,0,0,1,0,0,0,0,0,0,0]},{"name":"RX SIMPLE DE HUMERO PROXIMAL/DISTAL","total":1,"vals":[0,0,0,0,0,0,0,0,0,1,0]}]},"td2":{"ALL":[{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":1970,"vals":[194,208,202,227,245,227,193,135,134,121,84]},{"name":"ECOGRAFIA TRANSVAGINAL","total":1679,"vals":[4,13,8,48,225,245,124,217,271,234,290]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":1509,"vals":[59,84,87,61,169,272,149,249,309,52,18]},{"name":"COLUMNA VERTEBRAL LUMBOSACRAL; INCIDENCIA FRONTAL, LATERAL Y OBLICUA.","total":1130,"vals":[103,110,132,102,146,121,89,80,78,94,75]},{"name":"RX DE AMBAS RODILLAS ANTERO POSTERIOR","total":1050,"vals":[84,80,113,103,140,118,109,87,86,73,57]},{"name":"RX COLUMNA LUMBO-SACRA F/P","total":784,"vals":[78,63,108,93,55,113,101,31,50,34,58]},{"name":"TORAX, DOS VISTAS, INCIDENCIA FRONTAL Y LATERAL.","total":717,"vals":[60,158,121,121,51,64,30,25,31,25,31]},{"name":"COLUMNA VERTEBRAL CERVICAL; INCIDENCIA ANTEROPOSTERIOR, LATERAL Y OBLICUA.","total":713,"vals":[59,51,66,97,85,91,80,47,48,51,38]},{"name":"ECOGRAFIA, MAMAS (UNILATERAL O BILATERAL), RASTREO B Y/O EN TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN.","total":630,"vals":[58,54,36,25,86,107,31,46,168,18,1]},{"name":"RX DE HOMBRO DOS INCIDENCIAS","total":606,"vals":[60,62,67,52,73,70,38,42,54,48,40]}],"CONSULTA EXTERNA":[{"name":"ECOGRAFIA TRANSVAGINAL","total":1676,"vals":[4,13,8,48,225,245,124,216,271,234,288]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":1396,"vals":[57,77,80,57,159,259,135,243,289,34,6]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":1370,"vals":[120,136,124,165,196,170,147,88,79,81,64]},{"name":"COLUMNA VERTEBRAL LUMBOSACRAL; INCIDENCIA FRONTAL, LATERAL Y OBLICUA.","total":1093,"vals":[98,106,131,102,145,118,86,73,72,88,74]},{"name":"RX DE AMBAS RODILLAS ANTERO POSTERIOR","total":1043,"vals":[84,80,111,103,140,118,108,86,83,73,57]},{"name":"RX COLUMNA LUMBO-SACRA F/P","total":710,"vals":[72,61,96,87,54,103,90,24,42,29,52]},{"name":"COLUMNA VERTEBRAL CERVICAL; INCIDENCIA ANTEROPOSTERIOR, LATERAL Y OBLICUA.","total":700,"vals":[58,51,64,95,84,91,78,46,47,50,36]},{"name":"ECOGRAFIA, MAMAS (UNILATERAL O BILATERAL), RASTREO B Y/O EN TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN.","total":621,"vals":[58,52,36,25,85,107,31,45,164,18,0]},{"name":"TORAX, DOS VISTAS, INCIDENCIA FRONTAL Y LATERAL.","total":601,"vals":[53,137,105,115,41,60,22,16,22,17,13]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":577,"vals":[34,46,17,13,80,94,77,74,94,33,15]}],"URGENCIAS / EMERGENCIA":[{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":580,"vals":[72,72,76,58,46,56,45,45,54,39,17]},{"name":"PARRILLA COSTAL, UNILATERAL; DOS VISTAS, INCIDENCIA FRONTAL Y OBLICUA.","total":217,"vals":[26,27,17,14,12,17,19,19,19,30,17]},{"name":"EXAMEN RADIOLOGICO, TOBILLO; COMPLETO, MINIMO DE TRES VISTAS","total":216,"vals":[22,19,27,20,21,17,12,25,16,18,19]},{"name":"RX SIMPLE DE TOBILLO","total":182,"vals":[15,19,9,17,11,8,11,21,26,29,16]},{"name":"RX DE PIE DOS INCIDENCIAS","total":179,"vals":[16,22,16,9,15,12,16,18,23,21,11]},{"name":"RX DE HOMBRO DOS INCIDENCIAS","total":166,"vals":[26,21,13,12,14,6,7,16,21,17,13]},{"name":"EXAMEN RADIOLOGICO, PIE; COMPLETO, MINIMO DE TRES VISTAS","total":150,"vals":[12,11,19,7,14,20,10,10,8,17,22]},{"name":"EXAMEN RADIOLOGICO, MUÃ‘ECA; COMPLETO, MINIMO DE TRES VISTAS","total":145,"vals":[14,16,7,10,13,13,11,15,17,15,14]},{"name":"RX SIMPLE DE MANO","total":127,"vals":[15,4,14,11,4,11,10,20,18,14,6]},{"name":"EXAMEN RADIOLOGICO DE TORAX PORTATIL; INCIDENCIA FRONTAL","total":124,"vals":[9,10,11,10,9,11,11,13,11,15,14]}],"HOSPITALIZACION":[{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":24,"vals":[0,1,0,1,3,0,3,3,4,5,4]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":20,"vals":[2,0,2,4,3,1,1,2,1,1,3]},{"name":"EXAMEN RADIOLOGICO DE TORAX PORTATIL; INCIDENCIA FRONTAL","total":19,"vals":[0,0,1,2,0,0,3,3,2,4,4]},{"name":"ECOGRAFIA RENAL","total":16,"vals":[0,0,2,1,1,0,2,2,1,2,5]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":13,"vals":[0,1,0,0,1,3,0,2,0,4,2]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA SUPERIOR","total":7,"vals":[0,1,0,0,1,2,0,1,0,1,1]},{"name":"ECOGRAFIA, TEJIDOS BLANDOS DE LA CABEZA Y CUELLO (P. EJ., TIROIDES, PARATIROIDES, PAROTIDAS), RASTREO B Y/O DE TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN","total":7,"vals":[0,0,1,2,1,0,0,0,0,1,2]},{"name":"EXAMEN RADIOLOGICO, ABDOMEN; COMPLETO, INCLUYENDO EN POSICION DE DECUBITO Y/O ERGUIDA","total":6,"vals":[2,1,0,1,2,0,0,0,0,0,0]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":6,"vals":[0,0,1,1,0,1,0,0,0,1,2]},{"name":"ECOGRAFIA VESICAL","total":6,"vals":[0,0,0,0,0,1,1,0,1,1,2]}],"CENTRO QUIRURGICO":[{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":1,"vals":[1,0,0,0,0,0,0,0,0,0,0]},{"name":"TORAX, DOS VISTAS, INCIDENCIA FRONTAL Y LATERAL; CON PROCEDIMIENTO LORDOTICO APICAL.","total":1,"vals":[0,0,0,1,0,0,0,0,0,0,0]},{"name":"RX SIMPLE DE HUMERO PROXIMAL/DISTAL","total":1,"vals":[0,0,0,0,0,0,0,0,0,1,0]}]},"td3":{"ALL":[{"name":"MAMOGRAFIA DE TAMIZAJE, BILATERAL (2 IMAGENES DE CADA SENO)","total":2238,"vals":[132,138,143,251,289,242,215,191,274,181,182]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":1854,"vals":[83,115,142,213,167,153,120,83,194,348,236]},{"name":"ECOGRAFIA TRANSVAGINAL","total":1711,"vals":[280,311,292,326,129,141,71,41,42,40,38]},{"name":"ECOGRAFIA, MAMAS (UNILATERAL O BILATERAL), RASTREO B Y/O EN TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN.","total":1517,"vals":[85,64,88,182,154,194,145,134,124,143,204]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":1149,"vals":[86,75,74,71,105,100,129,135,119,137,118]},{"name":"ECOGRAFÃA RENAL Y RETROPERITONEAL FOCALIZADA AL Ã“RGANO BLANCO","total":898,"vals":[58,43,52,59,53,59,97,110,123,137,107]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":523,"vals":[16,19,33,28,62,85,61,50,40,70,59]},{"name":"ECOGRAFIA VESICAL","total":456,"vals":[26,28,32,31,25,38,38,75,60,49,54]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":350,"vals":[9,20,23,27,50,61,53,36,21,24,26]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA SUPERIOR","total":349,"vals":[3,27,26,31,42,22,27,35,38,49,49]}],"CONSULTA EXTERNA":[{"name":"MAMOGRAFIA DE TAMIZAJE, BILATERAL (2 IMAGENES DE CADA SENO)","total":2234,"vals":[132,138,143,251,289,242,214,191,274,181,179]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":1773,"vals":[71,110,137,206,161,145,116,76,189,332,230]},{"name":"ECOGRAFIA TRANSVAGINAL","total":1704,"vals":[280,311,292,326,129,141,69,41,38,39,38]},{"name":"ECOGRAFIA, MAMAS (UNILATERAL O BILATERAL), RASTREO B Y/O EN TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN.","total":1504,"vals":[83,64,86,182,152,194,144,133,124,143,199]},{"name":"ECOGRAFIA SUPRAPUBICA PROSTATICA","total":1133,"vals":[86,74,73,71,105,96,129,134,116,135,114]},{"name":"ECOGRAFÃA RENAL Y RETROPERITONEAL FOCALIZADA AL Ã“RGANO BLANCO","total":885,"vals":[58,42,51,58,52,59,97,109,121,136,102]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":486,"vals":[14,15,27,27,61,81,57,45,36,64,59]},{"name":"ECOGRAFIA VESICAL","total":451,"vals":[25,28,31,31,24,38,38,74,59,49,54]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA SUPERIOR","total":332,"vals":[3,23,26,28,40,21,25,31,37,49,49]},{"name":"MAMOGRAFIA, UNILATERAL","total":329,"vals":[78,38,86,47,13,30,11,19,6,0,1]}],"URGENCIAS / EMERGENCIA":[{"name":"ECOGRAFIA ABDOMINAL REGIONAL (POR CUADRANES)","total":90,"vals":[1,14,11,9,12,5,11,9,10,6,2]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":75,"vals":[12,4,5,6,6,8,4,7,5,15,3]},{"name":"TOMOGRAFIA AXIAL COMPUTARIZADA, CABEZA O CEREBRO; SIN MATERIAL DE CONTRASTE","total":54,"vals":[6,2,4,8,4,11,1,1,2,9,6]},{"name":"RX DE TORAX; VISTA UNICA, INCIDENCIA POSTERO-ANTERIOR","total":47,"vals":[2,8,6,1,8,2,5,3,2,2,8]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":34,"vals":[2,3,5,1,1,4,4,5,4,5,0]},{"name":"EXAMEN RADIOLOGICO, TOBILLO; COMPLETO, MINIMO DE TRES VISTAS","total":31,"vals":[1,1,4,4,1,4,3,3,5,2,3]},{"name":"RX DE PIE DOS INCIDENCIAS","total":31,"vals":[3,4,4,1,3,0,2,4,3,3,4]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA INFERIOR","total":26,"vals":[1,0,1,5,1,5,3,2,3,2,3]},{"name":"RX SIMPLE DE DEDOS","total":23,"vals":[1,0,2,2,6,2,1,1,3,4,1]},{"name":"RX SIMPLE DE TOBILLO","total":23,"vals":[0,1,0,0,4,2,5,2,5,2,2]}],"HOSPITALIZACION":[{"name":"TOMOGRAFIA AXIAL COMPUTARIZADA, CABEZA O CEREBRO; SIN MATERIAL DE CONTRASTE","total":10,"vals":[0,0,0,0,2,2,2,0,1,3,0]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA, TIEMPO REAL CON DOCUMENTACION DE IMAGEN","total":6,"vals":[0,1,0,1,0,0,0,0,0,1,3]},{"name":"TOMOGRAFIA COMPUTARIZADA DE ABDOMEN Y PELVIS, CON MATERIAL(ES) DE CONTRASTE","total":6,"vals":[0,0,0,1,1,0,0,2,0,2,0]},{"name":"ECOGRAFIA TRANSVAGINAL","total":5,"vals":[0,0,0,0,0,0,1,0,3,1,0]},{"name":"ECOGRAFIA ABDOMINAL COMPLETA SUPERIOR","total":4,"vals":[0,2,0,0,0,0,2,0,0,0,0]},{"name":"ECOGRAFIA DOPPLER (DUPLEX) DE LAS ARTERIAS DE LAS EXTREMIDADES INFERIORES O DE INJERTOS DE DERIVACION ARTERIAL; ESTUDIO UNILATERAL O LIMITADO","total":4,"vals":[0,0,0,0,0,0,0,0,2,2,0]},{"name":"TOMOGRAFIA AXIAL COMPUTARIZADA, CABEZA O CEREBRO; CON MATERIALES DE CONTRASTE","total":3,"vals":[1,0,0,0,0,0,0,1,0,1,0]},{"name":"ECOGRAFIA, TEJIDOS BLANDOS DE LA CABEZA Y CUELLO (P. EJ., TIROIDES, PARATIROIDES, PAROTIDAS), RASTREO B Y/O DE TIEMPO REAL CON DOCUMENTACION DE LA IMAGEN","total":3,"vals":[2,0,0,1,0,0,0,0,0,0,0]},{"name":"ECOGRAFIA DE PARTES BLANDAS DE REGION NO ESPECIFICADA","total":3,"vals":[0,1,1,0,0,0,0,0,0,1,0]},{"name":"IMAGENES POR RESONANCIA MAGNETICA (P. EJ., DE PROTONES), ABDOMEN SIN MATERIAL DE CONTRASTE  SEGUIDA DE MATERIALES DE CONTRASTE Y SECCIONES ADICIONALES.","total":3,"vals":[0,0,1,0,1,0,0,1,0,0,0]}],"CENTRO QUIRURGICO":[{"name":"EXAMEN RADIOLOGICO DE TORAX PORTATIL; INCIDENCIA FRONTAL","total":1,"vals":[0,0,0,1,0,0,0,0,0,0,0]}]}};
 
     let RESULTS_DB = {"doctors":[{"name":"ESCOBEDO CAVA CARLOS CESAR","total":5862,"vals":[693,603,383,558,435,566,550,371,685,551,467]},{"name":"CARBAJAL CHUQUIRUNA GARY RANDY","total":3909,"vals":[149,751,329,705,418,404,555,560,0,38,0]},{"name":"MENDOZA RODRIGUEZ ALICE MARY","total":1469,"vals":[0,507,498,0,464,0,0,0,0,0,0]},{"name":"ARDILES ABANTO EDWIN JESÃŠS","total":564,"vals":[0,0,245,319,0,0,0,0,0,0,0]},{"name":"RIVERA QUIROZ LUIS GERARDO","total":556,"vals":[0,0,0,0,0,43,74,111,102,82,144]},{"name":"PLASENCIA SANTA MARIA VICTOR ERNESTO","total":495,"vals":[0,0,0,0,0,193,0,59,52,56,135]},{"name":"TAPIA SILVA LUIS ALBERTO","total":439,"vals":[0,0,0,0,0,60,0,83,190,0,106]},{"name":"LAURENTE PALOMINO MAGNO","total":389,"vals":[0,389,0,0,0,0,0,0,0,0,0]},{"name":"VILLAR TEJADA PEDRO VICTORIANO","total":259,"vals":[0,0,0,0,0,57,24,33,51,51,43]},{"name":"MENDEZ TANDAYPAN MIRTHA","total":257,"vals":[0,0,0,0,0,38,17,62,59,49,32]}],"services":[{"name":"RAYOS X","total":3835,"vals":[639,788,472,781,378,117,201,80,135,144,100]},{"name":"ECOGRAFIA GRLES","total":3605,"vals":[6,169,235,339,288,459,431,318,549,437,374]},{"name":"RX-HPERU","total":3228,"vals":[195,992,226,457,85,333,399,533,0,8,0]},{"name":"ECOGRAFIA GINECOLOG","total":1835,"vals":[0,0,0,0,0,368,68,275,428,308,388]},{"name":"ECOGRAFIA CAMPAÑAS","total":1464,"vals":[0,444,501,0,463,20,0,0,0,36,0]},{"name":"ECOGRAFIA UROLOGICA","total":555,"vals":[0,0,0,0,0,42,74,111,102,82,144]},{"name":"RX-HPERU2","total":296,"vals":[2,18,20,5,103,74,74,0,0,0,0]},{"name":"ECOGRAFIA TRAUMATOLOGICA","total":233,"vals":[0,0,0,0,0,0,12,13,19,148,41]},{"name":"ECOGRAFIA CAMPAÃ‘AS","total":25,"vals":[0,0,0,0,0,0,0,0,0,0,25]},{"name":"MAMOGRAFIA","total":2,"vals":[0,1,1,0,0,0,0,0,0,0,0]}]};
+
+    let PROF_DB = {"ALL":[{"name":"ESCOBEDO CAVA CARLOS CESAR","total":5862,"vals":[693,603,383,558,435,566,550,371,685,551,467],"mods":{"RAD":[687,437,143,219,148,120,119,53,135,114,92],"ULTRA":[6,165,239,339,287,446,431,318,550,437,375],"MAMO":[0,1,1,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[501,294,87,125,113,73,83,26,76,53,31],"URGENCIAS / EMERGENCIA":[178,138,53,86,32,43,33,23,55,47,51],"HOSPITALIZACION":[8,5,3,8,3,4,3,4,4,13,10],"CENTRO QUIRURGICO":[0,0,0,0,0,0,0,0,0,1,0]},"ULTRA":{"CONSULTA EXTERNA":[1,150,213,296,256,405,388,291,497,382,331],"URGENCIAS / EMERGENCIA":[5,12,22,35,21,34,38,19,47,38,23],"HOSPITALIZACION":[0,3,4,8,10,7,5,8,6,17,21]},"MAMO":{"CONSULTA EXTERNA":[0,1,1,0,0,0,0,0,0,0,0]}}},{"name":"CARBAJAL CHUQUIRUNA GARY RANDY","total":3909,"vals":[149,751,329,705,418,404,555,560,0,38,0],"mods":{"RAD":[149,751,329,705,418,404,555,560,0,38,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[149,749,327,703,418,404,554,558,0,38,0],"URGENCIAS / EMERGENCIA":[0,2,2,2,0,0,1,2,0,0,0]}}},{"name":"MENDOZA RODRIGUEZ ALICE MARY","total":1469,"vals":[0,507,498,0,464,0,0,0,0,0,0],"mods":{"RAD":[0,59,1,0,0,0,0,0,0,0,0],"ULTRA":[0,448,497,0,464,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[0,41,0,0,0,0,0,0,0,0,0],"URGENCIAS / EMERGENCIA":[0,18,1,0,0,0,0,0,0,0,0]},"ULTRA":{"CONSULTA EXTERNA":[0,441,487,0,463,0,0,0,0,0,0],"URGENCIAS / EMERGENCIA":[0,7,10,0,1,0,0,0,0,0,0]}}},{"name":"ARDILES ABANTO EDWIN JESÃŠS","total":564,"vals":[0,0,245,319,0,0,0,0,0,0,0],"mods":{"RAD":[0,0,245,319,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[0,0,245,225,0,0,0,0,0,0,0],"URGENCIAS / EMERGENCIA":[0,0,0,93,0,0,0,0,0,0,0],"HOSPITALIZACION":[0,0,0,1,0,0,0,0,0,0,0]}}},{"name":"RIVERA QUIROZ LUIS GERARDO","total":556,"vals":[0,0,0,0,0,43,74,111,102,82,144],"mods":{"ULTRA":[0,0,0,0,0,43,74,111,102,82,144]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,43,74,111,98,82,144],"URGENCIAS / EMERGENCIA":[0,0,0,0,0,0,0,0,4,0,0]}}},{"name":"PLASENCIA SANTA MARIA VICTOR ERNESTO","total":495,"vals":[0,0,0,0,0,193,0,59,52,56,135],"mods":{"ULTRA":[0,0,0,0,0,193,0,59,52,56,135]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,193,0,59,52,56,135]}}},{"name":"TAPIA SILVA LUIS ALBERTO","total":439,"vals":[0,0,0,0,0,60,0,83,190,0,106],"mods":{"ULTRA":[0,0,0,0,0,60,0,83,190,0,106]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,60,0,83,190,0,106]}}},{"name":"LAURENTE PALOMINO MAGNO","total":389,"vals":[0,389,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,389,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[0,327,0,0,0,0,0,0,0,0,0],"URGENCIAS / EMERGENCIA":[0,61,0,0,0,0,0,0,0,0,0],"HOSPITALIZACION":[0,1,0,0,0,0,0,0,0,0,0]}}},{"name":"VILLAR TEJADA PEDRO VICTORIANO","total":259,"vals":[0,0,0,0,0,57,24,33,51,51,43],"mods":{"ULTRA":[0,0,0,0,0,57,24,33,51,51,43]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,57,24,33,51,51,43]}}},{"name":"MENDEZ TANDAYPAN MIRTHA","total":257,"vals":[0,0,0,0,0,38,17,62,59,49,32],"mods":{"ULTRA":[0,0,0,0,0,38,17,62,59,49,32]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,38,17,61,58,49,30],"URGENCIAS / EMERGENCIA":[0,0,0,0,0,0,0,1,1,0,2]}}},{"name":"RIVERA RIVERA LUIS CARLOS","total":233,"vals":[0,0,0,0,0,0,12,13,19,148,41],"mods":{"ULTRA":[0,0,0,0,0,0,12,13,19,148,41]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,0,12,13,19,148,40],"URGENCIAS / EMERGENCIA":[0,0,0,0,0,0,0,0,0,0,1]}}},{"name":"DE BRACAMONTE MORALES GASPAR LERIN","total":150,"vals":[0,0,0,0,0,17,0,38,20,75,0],"mods":{"ULTRA":[0,0,0,0,0,17,0,38,20,75,0]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,17,0,38,20,75,0]}}},{"name":"AGREDA AVALOS MERARDO SEGUNDO","total":122,"vals":[0,0,0,0,0,0,0,0,34,44,44],"mods":{"ULTRA":[0,0,0,0,0,0,0,0,34,44,44]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,0,0,0,34,44,44]}}},{"name":"CONTRERAS TAPIA SELENE SUSANA","total":72,"vals":[0,0,0,0,0,19,0,0,21,15,17],"mods":{"ULTRA":[0,0,0,0,0,19,0,0,21,15,17]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,19,0,0,21,15,17]}}},{"name":"ORBEGOSO MEZA KAREN","total":69,"vals":[0,69,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,69,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[0,67,0,0,0,0,0,0,0,0,0],"URGENCIAS / EMERGENCIA":[0,2,0,0,0,0,0,0,0,0,0]}}},{"name":"ALLPAS GOMEZ HENRY LOWELL","total":63,"vals":[0,63,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,63,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[0,52,0,0,0,0,0,0,0,0,0],"URGENCIAS / EMERGENCIA":[0,11,0,0,0,0,0,0,0,0,0]}}},{"name":"SUXE OLORTEGUI ERICK HENRY","total":61,"vals":[0,0,0,0,0,0,0,0,0,36,25],"mods":{"ULTRA":[0,0,0,0,0,0,0,0,0,36,25]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,0,0,0,0,36,25]}}},{"name":"GONZALES HERRERA JORGE RONALD","total":43,"vals":[0,0,0,0,0,16,27,0,0,0,0],"mods":{"ULTRA":[0,0,0,0,0,16,27,0,0,0,0]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,16,27,0,0,0,0]}}},{"name":"TINOCO TORRES ODALIS PILAR","total":30,"vals":[0,30,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,30,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[0,29,0,0,0,0,0,0,0,0,0],"URGENCIAS / EMERGENCIA":[0,1,0,0,0,0,0,0,0,0,0]}}},{"name":"FONG LEI ARMANDO EFREN","total":18,"vals":[0,0,0,0,0,0,0,0,0,0,18],"mods":{"ULTRA":[0,0,0,0,0,0,0,0,0,0,18]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,0,0,0,0,0,18]}}},{"name":"AGREDA RODRIGUEZ JOSE LUIS","total":17,"vals":[0,0,0,0,0,0,0,0,0,17,0],"mods":{"ULTRA":[0,0,0,0,0,0,0,0,0,17,0]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,0,0,0,0,17,0]}}},{"name":"PORTILLO VELA ENZO BLADIMIR","total":1,"vals":[0,0,0,0,0,0,0,0,0,1,0],"mods":{"ULTRA":[0,0,0,0,0,0,0,0,0,1,0]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,0,0,0,0,1,0]}}}],"CONSULTA EXTERNA":[{"name":"ESCOBEDO CAVA CARLOS CESAR","total":4674,"vals":[502,445,301,421,369,478,471,317,573,435,362],"mods":{"RAD":[501,294,87,125,113,73,83,26,76,53,31],"ULTRA":[1,150,213,296,256,405,388,291,497,382,331],"MAMO":[0,1,1,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[501,294,87,125,113,73,83,26,76,53,31]},"ULTRA":{"CONSULTA EXTERNA":[1,150,213,296,256,405,388,291,497,382,331]},"MAMO":{"CONSULTA EXTERNA":[0,1,1,0,0,0,0,0,0,0,0]}}},{"name":"CARBAJAL CHUQUIRUNA GARY RANDY","total":3900,"vals":[149,749,327,703,418,404,554,558,0,38,0],"mods":{"RAD":[149,749,327,703,418,404,554,558,0,38,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[149,749,327,703,418,404,554,558,0,38,0]}}},{"name":"MENDOZA RODRIGUEZ ALICE MARY","total":1432,"vals":[0,482,487,0,463,0,0,0,0,0,0],"mods":{"RAD":[0,41,0,0,0,0,0,0,0,0,0],"ULTRA":[0,441,487,0,463,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[0,41,0,0,0,0,0,0,0,0,0]},"ULTRA":{"CONSULTA EXTERNA":[0,441,487,0,463,0,0,0,0,0,0]}}},{"name":"RIVERA QUIROZ LUIS GERARDO","total":552,"vals":[0,0,0,0,0,43,74,111,98,82,144],"mods":{"ULTRA":[0,0,0,0,0,43,74,111,98,82,144]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,43,74,111,98,82,144]}}},{"name":"PLASENCIA SANTA MARIA VICTOR ERNESTO","total":495,"vals":[0,0,0,0,0,193,0,59,52,56,135],"mods":{"ULTRA":[0,0,0,0,0,193,0,59,52,56,135]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,193,0,59,52,56,135]}}},{"name":"ARDILES ABANTO EDWIN JESÃŠS","total":470,"vals":[0,0,245,225,0,0,0,0,0,0,0],"mods":{"RAD":[0,0,245,225,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[0,0,245,225,0,0,0,0,0,0,0]}}},{"name":"TAPIA SILVA LUIS ALBERTO","total":439,"vals":[0,0,0,0,0,60,0,83,190,0,106],"mods":{"ULTRA":[0,0,0,0,0,60,0,83,190,0,106]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,60,0,83,190,0,106]}}},{"name":"LAURENTE PALOMINO MAGNO","total":327,"vals":[0,327,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,327,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[0,327,0,0,0,0,0,0,0,0,0]}}},{"name":"VILLAR TEJADA PEDRO VICTORIANO","total":259,"vals":[0,0,0,0,0,57,24,33,51,51,43],"mods":{"ULTRA":[0,0,0,0,0,57,24,33,51,51,43]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,57,24,33,51,51,43]}}},{"name":"MENDEZ TANDAYPAN MIRTHA","total":253,"vals":[0,0,0,0,0,38,17,61,58,49,30],"mods":{"ULTRA":[0,0,0,0,0,38,17,61,58,49,30]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,38,17,61,58,49,30]}}},{"name":"RIVERA RIVERA LUIS CARLOS","total":232,"vals":[0,0,0,0,0,0,12,13,19,148,40],"mods":{"ULTRA":[0,0,0,0,0,0,12,13,19,148,40]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,0,12,13,19,148,40]}}},{"name":"DE BRACAMONTE MORALES GASPAR LERIN","total":150,"vals":[0,0,0,0,0,17,0,38,20,75,0],"mods":{"ULTRA":[0,0,0,0,0,17,0,38,20,75,0]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,17,0,38,20,75,0]}}},{"name":"AGREDA AVALOS MERARDO SEGUNDO","total":122,"vals":[0,0,0,0,0,0,0,0,34,44,44],"mods":{"ULTRA":[0,0,0,0,0,0,0,0,34,44,44]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,0,0,0,34,44,44]}}},{"name":"CONTRERAS TAPIA SELENE SUSANA","total":72,"vals":[0,0,0,0,0,19,0,0,21,15,17],"mods":{"ULTRA":[0,0,0,0,0,19,0,0,21,15,17]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,19,0,0,21,15,17]}}},{"name":"ORBEGOSO MEZA KAREN","total":67,"vals":[0,67,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,67,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[0,67,0,0,0,0,0,0,0,0,0]}}},{"name":"SUXE OLORTEGUI ERICK HENRY","total":61,"vals":[0,0,0,0,0,0,0,0,0,36,25],"mods":{"ULTRA":[0,0,0,0,0,0,0,0,0,36,25]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,0,0,0,0,36,25]}}},{"name":"ALLPAS GOMEZ HENRY LOWELL","total":52,"vals":[0,52,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,52,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[0,52,0,0,0,0,0,0,0,0,0]}}},{"name":"GONZALES HERRERA JORGE RONALD","total":43,"vals":[0,0,0,0,0,16,27,0,0,0,0],"mods":{"ULTRA":[0,0,0,0,0,16,27,0,0,0,0]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,16,27,0,0,0,0]}}},{"name":"TINOCO TORRES ODALIS PILAR","total":29,"vals":[0,29,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,29,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"CONSULTA EXTERNA":[0,29,0,0,0,0,0,0,0,0,0]}}},{"name":"FONG LEI ARMANDO EFREN","total":18,"vals":[0,0,0,0,0,0,0,0,0,0,18],"mods":{"ULTRA":[0,0,0,0,0,0,0,0,0,0,18]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,0,0,0,0,0,18]}}},{"name":"AGREDA RODRIGUEZ JOSE LUIS","total":17,"vals":[0,0,0,0,0,0,0,0,0,17,0],"mods":{"ULTRA":[0,0,0,0,0,0,0,0,0,17,0]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,0,0,0,0,17,0]}}},{"name":"PORTILLO VELA ENZO BLADIMIR","total":1,"vals":[0,0,0,0,0,0,0,0,0,1,0],"mods":{"ULTRA":[0,0,0,0,0,0,0,0,0,1,0]},"modAreas":{"ULTRA":{"CONSULTA EXTERNA":[0,0,0,0,0,0,0,0,0,1,0]}}}],"URGENCIAS / EMERGENCIA":[{"name":"ESCOBEDO CAVA CARLOS CESAR","total":1033,"vals":[183,150,75,121,53,77,71,42,102,85,74],"mods":{"RAD":[178,138,53,86,32,43,33,23,55,47,51],"ULTRA":[5,12,22,35,21,34,38,19,47,38,23]},"modAreas":{"RAD":{"URGENCIAS / EMERGENCIA":[178,138,53,86,32,43,33,23,55,47,51]},"ULTRA":{"URGENCIAS / EMERGENCIA":[5,12,22,35,21,34,38,19,47,38,23]}}},{"name":"ARDILES ABANTO EDWIN JESÃŠS","total":93,"vals":[0,0,0,93,0,0,0,0,0,0,0],"mods":{"RAD":[0,0,0,93,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"URGENCIAS / EMERGENCIA":[0,0,0,93,0,0,0,0,0,0,0]}}},{"name":"LAURENTE PALOMINO MAGNO","total":61,"vals":[0,61,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,61,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"URGENCIAS / EMERGENCIA":[0,61,0,0,0,0,0,0,0,0,0]}}},{"name":"MENDOZA RODRIGUEZ ALICE MARY","total":37,"vals":[0,25,11,0,1,0,0,0,0,0,0],"mods":{"RAD":[0,18,1,0,0,0,0,0,0,0,0],"ULTRA":[0,7,10,0,1,0,0,0,0,0,0]},"modAreas":{"RAD":{"URGENCIAS / EMERGENCIA":[0,18,1,0,0,0,0,0,0,0,0]},"ULTRA":{"URGENCIAS / EMERGENCIA":[0,7,10,0,1,0,0,0,0,0,0]}}},{"name":"ALLPAS GOMEZ HENRY LOWELL","total":11,"vals":[0,11,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,11,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"URGENCIAS / EMERGENCIA":[0,11,0,0,0,0,0,0,0,0,0]}}},{"name":"CARBAJAL CHUQUIRUNA GARY RANDY","total":9,"vals":[0,2,2,2,0,0,1,2,0,0,0],"mods":{"RAD":[0,2,2,2,0,0,1,2,0,0,0]},"modAreas":{"RAD":{"URGENCIAS / EMERGENCIA":[0,2,2,2,0,0,1,2,0,0,0]}}},{"name":"MENDEZ TANDAYPAN MIRTHA","total":4,"vals":[0,0,0,0,0,0,0,1,1,0,2],"mods":{"ULTRA":[0,0,0,0,0,0,0,1,1,0,2]},"modAreas":{"ULTRA":{"URGENCIAS / EMERGENCIA":[0,0,0,0,0,0,0,1,1,0,2]}}},{"name":"RIVERA QUIROZ LUIS GERARDO","total":4,"vals":[0,0,0,0,0,0,0,0,4,0,0],"mods":{"ULTRA":[0,0,0,0,0,0,0,0,4,0,0]},"modAreas":{"ULTRA":{"URGENCIAS / EMERGENCIA":[0,0,0,0,0,0,0,0,4,0,0]}}},{"name":"ORBEGOSO MEZA KAREN","total":2,"vals":[0,2,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,2,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"URGENCIAS / EMERGENCIA":[0,2,0,0,0,0,0,0,0,0,0]}}},{"name":"TINOCO TORRES ODALIS PILAR","total":1,"vals":[0,1,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,1,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"URGENCIAS / EMERGENCIA":[0,1,0,0,0,0,0,0,0,0,0]}}},{"name":"RIVERA RIVERA LUIS CARLOS","total":1,"vals":[0,0,0,0,0,0,0,0,0,0,1],"mods":{"ULTRA":[0,0,0,0,0,0,0,0,0,0,1]},"modAreas":{"ULTRA":{"URGENCIAS / EMERGENCIA":[0,0,0,0,0,0,0,0,0,0,1]}}}],"HOSPITALIZACION":[{"name":"ESCOBEDO CAVA CARLOS CESAR","total":154,"vals":[8,8,7,16,13,11,8,12,10,30,31],"mods":{"RAD":[8,5,3,8,3,4,3,4,4,13,10],"ULTRA":[0,3,4,8,10,7,5,8,6,17,21]},"modAreas":{"RAD":{"HOSPITALIZACION":[8,5,3,8,3,4,3,4,4,13,10]},"ULTRA":{"HOSPITALIZACION":[0,3,4,8,10,7,5,8,6,17,21]}}},{"name":"LAURENTE PALOMINO MAGNO","total":1,"vals":[0,1,0,0,0,0,0,0,0,0,0],"mods":{"RAD":[0,1,0,0,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"HOSPITALIZACION":[0,1,0,0,0,0,0,0,0,0,0]}}},{"name":"ARDILES ABANTO EDWIN JESÃŠS","total":1,"vals":[0,0,0,1,0,0,0,0,0,0,0],"mods":{"RAD":[0,0,0,1,0,0,0,0,0,0,0]},"modAreas":{"RAD":{"HOSPITALIZACION":[0,0,0,1,0,0,0,0,0,0,0]}}}],"CENTRO QUIRURGICO":[{"name":"ESCOBEDO CAVA CARLOS CESAR","total":1,"vals":[0,0,0,0,0,0,0,0,0,1,0],"mods":{"RAD":[0,0,0,0,0,0,0,0,0,1,0]},"modAreas":{"RAD":{"CENTRO QUIRURGICO":[0,0,0,0,0,0,0,0,0,1,0]}}}]};
 
     let activeTab = "consolidada";
 
@@ -579,6 +549,18 @@
       const ipFilter = document.getElementById("ipressFilter");
       ipFilter.style.display = (tabId === "ipress") ? "inline-block" : "none";
       applyFilters();
+    }
+
+    function getFilteredProfessionals(oVal, aVal, mIdx) {
+      const list = PROF_DB[oVal] || PROF_DB["ALL"] || [];
+      return list.map(p => {
+        let vals = p.vals;
+        if (aVal !== "ALL") {
+          vals = (p.mods && p.mods[aVal]) ? p.mods[aVal] : new Array(MONTHS.length).fill(0);
+        }
+        const tot = mIdx === -1 ? vals.reduce((a, b) => a + b, 0) : (vals[mIdx] || 0);
+        return { name: p.name, total: tot, vals: vals, mods: p.mods || {}, modAreas: p.modAreas || {} };
+      }).filter(p => p.total > 0).sort((a, b) => b.total - a.total);
     }
 
     function applyFilters() {
@@ -646,6 +628,22 @@
         });
 
         v1 = totalIpres; v2 = top1; v3 = top2; v4 = top3;
+      } else if (activeTab === "profesionales") {
+        const profList = getFilteredProfessionals(oVal, aVal, mIdx);
+        const totalInformes = profList.reduce((acc, p) => acc + p.total, 0);
+        const activeProfsCount = profList.length;
+        const topProf = profList[0] || { name: "N/A", total: 0 };
+        const avgPerProf = activeProfsCount > 0 ? Math.round(totalInformes / activeProfsCount) : 0;
+
+        document.getElementById("kpi1Title").innerText = "TOTAL INFORMES EMITIDOS";
+        document.getElementById("kpi2Title").innerText = "PROFESIONALES ACTIVOS";
+        document.getElementById("kpi3Title").innerText = "MÁX. PRODUCCIÓN INDIVIDUAL";
+        document.getElementById("kpi4Title").innerText = "PROMEDIO POR PROFESIONAL";
+
+        v1 = totalInformes;
+        v2 = activeProfsCount;
+        v3 = topProf.total;
+        v4 = avgPerProf;
       } else {
         document.getElementById("kpi1Title").innerText = "TD1. Generadas (Demanda)";
         document.getElementById("kpi2Title").innerText = "TD2. Con Cita Asignada";
@@ -814,6 +812,27 @@
 
         renderRankingHorizontal(leftBox, RESULTS_DB.doctors, mIdx, "#6f42c1", "#c084fc");
         renderResultsServicesPie(rightBox, mIdx);
+      }
+      else if (activeTab === "profesionales") {
+        const aVal = document.getElementById("areaFilter").value;
+        const profList = getFilteredProfessionals(oVal, aVal, mIdx);
+        const totalInformes = profList.reduce((acc, p) => acc + p.total, 0);
+        const monthlyTotals = MONTHS.map((_, i) => {
+          const baseList = PROF_DB[oVal] || PROF_DB["ALL"] || [];
+          return baseList.reduce((acc, p) => {
+            const vArr = (aVal === "ALL") ? p.vals : ((p.mods && p.mods[aVal]) ? p.mods[aVal] : []);
+            return acc + (vArr[i] || 0);
+          }, 0);
+        });
+
+        leftTitle.innerText = `Producción por Profesional Médico (${oVal === 'ALL' ? 'Todas las Áreas' : oVal})`;
+        leftSub.innerText = "Top profesionales según cantidad de informes de resultados emitidos";
+        rightTitle.innerText = "Evolución Mensual de Informes por Profesionales";
+        rightSub.innerText = `Total acumulado: ${totalInformes.toLocaleString()} informes en ${profList.length} profesionales`;
+        legendBox.innerHTML = "";
+
+        renderRankingHorizontal(leftBox, profList, -1, "#005696", "#6f42c1");
+        renderMonthlyTotalTrend(rightBox, monthlyTotals, "#6f42c1");
       }
     }
 
@@ -1189,6 +1208,10 @@
         title.innerText = "🩺 TD4: IMÁGENES CON RESULTADOS";
         meta.innerText = `Filtro: ${origTxt}`;
         container.innerHTML = getStageHTML("td4", aVal, mVal, oVal);
+      } else if (activeTab === "profesionales") {
+        title.innerText = "👨‍⚕️ PRODUCCIÓN MENSUAL DE RESULTADOS POR PROFESIONAL";
+        meta.innerText = `Filtros: ${origTxt} | Periodo: ${mesTxt}`;
+        container.innerHTML = getProfesionalesHTML(aVal, mVal, oVal);
       }
     }
 
@@ -1441,6 +1464,152 @@
       h += `<tr class="grand-total"><td>Total General Tomas</td>`;
       sumCols.forEach(sc => h += `<td class="num">${sc.toLocaleString()}</td>`);
       h += `<td class="num">${grandTotalSum.toLocaleString()}</td></tr></tbody></table>`;
+      return h;
+    }
+
+    function toggleProfDetail(rowId) {
+      const detailRows = document.querySelectorAll(`.prof-detail-${rowId}`);
+      const icon = document.getElementById(`prof-icon-${rowId}`);
+      let isCollapsing = false;
+      detailRows.forEach(r => {
+        if (r.style.display === "none") {
+          r.style.display = "table-row";
+          isCollapsing = false;
+        } else {
+          r.style.display = "none";
+          isCollapsing = true;
+        }
+      });
+      if (isCollapsing) {
+        // Ocultar también el nivel 3 (Áreas asistenciales) y resetear sus íconos
+        document.querySelectorAll(`.prof-area-of-${rowId}`).forEach(ar => ar.style.display = "none");
+        document.querySelectorAll(`[id^="mod-icon-${rowId}-"]`).forEach(ic => ic.innerText = "▶");
+      }
+      if (icon) {
+        icon.innerText = isCollapsing ? "▶" : "▼";
+      }
+    }
+
+    function toggleProfModDetail(ev, rowId, modCode) {
+      ev.stopPropagation();
+      const areaRows = document.querySelectorAll(`.prof-area-${rowId}-${modCode}`);
+      const icon = document.getElementById(`mod-icon-${rowId}-${modCode}`);
+      let isCollapsing = false;
+      areaRows.forEach(r => {
+        if (r.style.display === "none") {
+          r.style.display = "table-row";
+          isCollapsing = false;
+        } else {
+          r.style.display = "none";
+          isCollapsing = true;
+        }
+      });
+      if (icon) {
+        icon.innerText = isCollapsing ? "▶" : "▼";
+      }
+    }
+
+    function getProfesionalesHTML(area, month, origin) {
+      const mIdx = month === "ALL" ? -1 : parseInt(month);
+      const cols = mIdx === -1 ? MONTHS : [MONTHS[mIdx]];
+      const profList = getFilteredProfessionals(origin, area, mIdx);
+
+      const modLabels = [
+        { code: "RAD", label: "🔵 RADIOLOGIA DIAGNOSTICA" },
+        { code: "ULTRA", label: "🟢 ULTRASONIDO DIAGNOSTICO" },
+        { code: "MAMO", label: "🟡 MAMOGRAFIA" }
+      ];
+
+      const areaOrder = ["CONSULTA EXTERNA", "URGENCIAS / EMERGENCIA", "HOSPITALIZACION", "CENTRO QUIRURGICO"];
+
+      let h = `<table><thead><tr><th style="width:45px;">#</th><th>Profesional Médico ➔ Modalidad ➔ Área Asistencial (Click para desplegar)</th>`;
+      cols.forEach(m => h += `<th class="num">${m}</th>`);
+      h += `<th class="num">Total general</th><th class="num">% Part.</th></tr></thead><tbody>`;
+
+      const grandTotalSum = profList.reduce((acc, p) => acc + p.total, 0);
+      let sumCols = new Array(cols.length).fill(0);
+
+      if (profList.length === 0) {
+        h += `<tr><td colspan="${cols.length + 4}" style="text-align:center; padding:24px; color:var(--muted); font-weight:700;">No se registran resultados para los filtros seleccionados.</td></tr>`;
+      } else {
+        profList.forEach((p, idx) => {
+          const pct = grandTotalSum > 0 ? ((p.total / grandTotalSum) * 100).toFixed(1) + "%" : "0.0%";
+          h += `<tr class="bold-row" onclick="toggleProfDetail(${idx})" style="cursor:pointer;" title="Haz clic para desplegar/ocultar modalidades">
+                  <td><strong>${idx + 1}</strong></td>
+                  <td><span id="prof-icon-${idx}" style="display:inline-block; width:16px; color:var(--essalud-cyan); font-size:11px;">▶</span> <strong>👨‍⚕️ ${p.name}</strong></td>`;
+          if (mIdx === -1) {
+            p.vals.forEach((v, i) => {
+              h += `<td class="num">${v ? v.toLocaleString() : '-'}</td>`;
+              sumCols[i] += v;
+            });
+          } else {
+            const v = p.vals[mIdx] || 0;
+            h += `<td class="num">${v ? v.toLocaleString() : '-'}</td>`;
+            sumCols[0] += v;
+          }
+          h += `<td class="num" style="font-weight:800; color:var(--essalud-blue);">${p.total.toLocaleString()}</td>`;
+          h += `<td class="num" style="color:var(--muted);">${pct}</td></tr>`;
+
+          // Nivel 2: Sub-filas desplegables por modalidad (Radiología, Ultrasonido, Mamografía)
+          const modsToRender = area === "ALL" ? modLabels : modLabels.filter(m => m.code === area);
+          modsToRender.forEach(mObj => {
+            const mVals = (p.mods && p.mods[mObj.code]) ? p.mods[mObj.code] : null;
+            if (!mVals) return;
+            const mTot = mIdx === -1 ? mVals.reduce((a, b) => a + b, 0) : (mVals[mIdx] || 0);
+            if (mTot <= 0) return;
+
+            const mPct = p.total > 0 ? ((mTot / p.total) * 100).toFixed(1) + "%" : "0.0%";
+            h += `<tr class="sub-item prof-detail-${idx}" onclick="toggleProfModDetail(event, ${idx}, '${mObj.code}')" style="display:none; background:#f2f8fd; cursor:pointer;" title="Haz clic para desplegar áreas asistenciales">
+                    <td></td>
+                    <td style="padding-left:30px;"><span id="mod-icon-${idx}-${mObj.code}" style="display:inline-block; width:14px; color:var(--essalud-blue); font-size:10px;">▶</span> <strong>${mObj.label}</strong></td>`;
+            if (mIdx === -1) {
+              mVals.forEach(v => {
+                h += `<td class="num">${v ? v.toLocaleString() : '-'}</td>`;
+              });
+            } else {
+              const v = mVals[mIdx] || 0;
+              h += `<td class="num">${v ? v.toLocaleString() : '-'}</td>`;
+            }
+            h += `<td class="num" style="font-weight:700; color:var(--essalud-navy);">${mTot.toLocaleString()}</td>`;
+            h += `<td class="num" style="color:var(--muted); font-size:11.5px;">${mPct}</td></tr>`;
+
+            // Nivel 3: Sub-filas desplegables por Área Asistencial (Consulta Externa, Urgencias/Emergencia, Hospitalización, Centro Quirúrgico)
+            const areasDict = (p.modAreas && p.modAreas[mObj.code]) ? p.modAreas[mObj.code] : {};
+            const areaKeys = Object.keys(areasDict).sort((a, b) => {
+              const ia = areaOrder.indexOf(a);
+              const ib = areaOrder.indexOf(b);
+              return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+            });
+
+            areaKeys.forEach(arName => {
+              if (origin !== "ALL" && origin !== arName) return;
+              const aVals = areasDict[arName];
+              if (!aVals) return;
+              const aTot = mIdx === -1 ? aVals.reduce((a, b) => a + b, 0) : (aVals[mIdx] || 0);
+              if (aTot <= 0) return;
+
+              const aPct = mTot > 0 ? ((aTot / mTot) * 100).toFixed(1) + "%" : "0.0%";
+              h += `<tr class="sub-sub-item prof-area-of-${idx} prof-area-${idx}-${mObj.code}" style="display:none; background:#ffffff;">
+                      <td></td>
+                      <td style="padding-left:56px; color:#3b536b;">↳ 🏥 ${arName}</td>`;
+              if (mIdx === -1) {
+                aVals.forEach(v => {
+                  h += `<td class="num" style="color:#475569;">${v ? v.toLocaleString() : '-'}</td>`;
+                });
+              } else {
+                const v = aVals[mIdx] || 0;
+                h += `<td class="num" style="color:#475569;">${v ? v.toLocaleString() : '-'}</td>`;
+              }
+              h += `<td class="num" style="font-weight:600; color:var(--essalud-blue);">${aTot.toLocaleString()}</td>`;
+              h += `<td class="num" style="color:var(--muted); font-size:11px;">${aPct}</td></tr>`;
+            });
+          });
+        });
+      }
+
+      h += `<tr class="grand-total"><td></td><td>Total General Resultados por Profesional (${profList.length} médicos)</td>`;
+      sumCols.forEach(sc => h += `<td class="num">${sc.toLocaleString()}</td>`);
+      h += `<td class="num">${grandTotalSum.toLocaleString()}</td><td class="num">100.0%</td></tr></tbody></table>`;
       return h;
     }
 
@@ -1785,19 +1954,48 @@
       if (!rows || rows.length === 0) return;
 
       const docMap = {}, servMap = {};
+      const scopes = ["ALL", ...KNOWN_AREAS];
+      const profScopeMaps = {};
+      scopes.forEach(sc => profScopeMaps[sc] = {});
+
       rows.forEach(r => {
         const periodo = String(r["PERIODO"] || "").trim();
         if (periodo.length < 6) return;
         const mIdx = parseInt(periodo.slice(4, 6), 10) - 1;
         if (mIdx < 0 || mIdx >= numMonths) return;
 
-        const doc = String(r["PROFESIONAL"] || "").trim().toUpperCase();
+        const doc = String(r["PROFESIONAL"] || "").trim().toUpperCase() || "(EN BLANCO) / OTROS";
         const sede = String(r["SEDE"] || "").trim().toUpperCase();
+        const area = String(r["AREA"] || "").trim().toUpperCase();
+        const modCode = getAreaCode(r["AREALAB"] || "");
 
         if (doc) {
           if (!docMap[doc]) docMap[doc] = { name: doc, total: 0, vals: new Array(numMonths).fill(0) };
           docMap[doc].vals[mIdx] += 1;
           docMap[doc].total += 1;
+
+          ["ALL", area].forEach(sc => {
+            if (!profScopeMaps[sc]) return;
+            if (!profScopeMaps[sc][doc]) {
+              profScopeMaps[sc][doc] = { name: doc, total: 0, vals: new Array(numMonths).fill(0), mods: {}, modAreas: {} };
+            }
+            profScopeMaps[sc][doc].vals[mIdx] += 1;
+            profScopeMaps[sc][doc].total += 1;
+            if (!profScopeMaps[sc][doc].mods[modCode]) {
+              profScopeMaps[sc][doc].mods[modCode] = new Array(numMonths).fill(0);
+            }
+            profScopeMaps[sc][doc].mods[modCode][mIdx] += 1;
+
+            if (area) {
+              if (!profScopeMaps[sc][doc].modAreas[modCode]) {
+                profScopeMaps[sc][doc].modAreas[modCode] = {};
+              }
+              if (!profScopeMaps[sc][doc].modAreas[modCode][area]) {
+                profScopeMaps[sc][doc].modAreas[modCode][area] = new Array(numMonths).fill(0);
+              }
+              profScopeMaps[sc][doc].modAreas[modCode][area][mIdx] += 1;
+            }
+          });
         }
         if (sede) {
           if (!servMap[sede]) servMap[sede] = { name: sede, total: 0, vals: new Array(numMonths).fill(0) };
@@ -1808,6 +2006,9 @@
 
       RESULTS_DB.doctors = Object.values(docMap).sort((a, b) => b.total - a.total).slice(0, 10);
       RESULTS_DB.services = Object.values(servMap).sort((a, b) => b.total - a.total).slice(0, 10);
+      scopes.forEach(sc => {
+        PROF_DB[sc] = Object.values(profScopeMaps[sc]).sort((a, b) => b.total - a.total);
+      });
     }
 
     function padArraysToLength(targetLen) {
@@ -1837,6 +2038,13 @@
       });
       RESULTS_DB.doctors.forEach(d => pad(d.vals));
       RESULTS_DB.services.forEach(s => pad(s.vals));
+      if (typeof PROF_DB !== "undefined") {
+        Object.values(PROF_DB).forEach(list => list.forEach(p => {
+          pad(p.vals);
+          if (p.mods) Object.values(p.mods).forEach(pad);
+          if (p.modAreas) Object.values(p.modAreas).forEach(arMap => Object.values(arMap).forEach(pad));
+        }));
+      }
     }
 
     function handleExcelUpload(e, fileNum) {
@@ -2009,6 +2217,10 @@
         htmlString = htmlString.replace(
           /let RESULTS_DB = \{[\s\S]*?\n    \};/,
           `let RESULTS_DB = ${JSON.stringify(RESULTS_DB)};`
+        );
+        htmlString = htmlString.replace(
+          /let PROF_DB = \{[\s\S]*?\};/,
+          `let PROF_DB = ${JSON.stringify(PROF_DB)};`
         );
 
         const blob = new Blob([htmlString], { type: "text/html;charset=utf-8;" });
